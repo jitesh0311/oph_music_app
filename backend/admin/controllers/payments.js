@@ -5,10 +5,15 @@ const AdminPaymentService = require("../services/AdminPaymentService");
 const { Resend } = require("resend");
 const {
   songRegistrationApprovedEmail,
+  songRegistrationRejectedEmail,
+  specialArtistSongApprovedEmail,
+  specialArtistSongRejectedEmail,
   dateBookingApprovedEmail,
   paymentApprovedEmail,
   paymentRejectedEmail,
   eventBookingApprovedEmail,
+  signupPaymentApprovedEmail,
+  signupPaymentRejectedEmail,
 } = require("../../utils/emailTemplates");
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -148,7 +153,7 @@ const updateStatus = async (req, res) => {
         let emailBody = "";
 
         if (place === "Song Registration") {
-          emailSubject = "Song Successfully Registered!";
+          emailSubject = "🎙️ Your Song Is Officially Registered with OPH Community!";
           emailBody = songRegistrationApprovedEmail(
             userName,
             transactionId,
@@ -157,15 +162,18 @@ const updateStatus = async (req, res) => {
         } else if (place === "Date booking") {
           const releaseDate =
             paymentDetails[0]?.release_date || "your selected date";
-          emailSubject = "Date Booking Successful!";
+          emailSubject = "📅 New Release Date Has Been Approved!";
           emailBody = dateBookingApprovedEmail(
             userName,
             transactionId,
             releaseDate,
           );
         } else if (place === "Special artist song registration") {
-          emailSubject = "Special Artist Song Payment Approved!";
-          emailBody = paymentApprovedEmail(userName, transactionId);
+          emailSubject = "🎶 Your Song Is Officially Registered with OPH Community!";
+          emailBody = specialArtistSongApprovedEmail(userName, transactionId, null);
+        } else if (place === "Registration") {
+          emailSubject = "🎉 Welcome to the OPH Community Family!";
+          emailBody = signupPaymentApprovedEmail(userName, transactionId, null);
         } else {
           emailBody = paymentApprovedEmail(userName, transactionId);
         }
@@ -193,12 +201,38 @@ const updateStatus = async (req, res) => {
       const userName = userDetails[0]?.full_name;
 
       if (userEmail) {
+        let rejectionSubject = "Payment Rejected";
+        let rejectionBody;
+
+        if (place === "Song Registration") {
+          rejectionSubject = "Update on Your Song Registration — Payment ⚠️";
+          rejectionBody = songRegistrationRejectedEmail(
+            userName,
+            transactionId,
+            reject_reason,
+            null,
+          );
+        } else if (place === "Special artist song registration") {
+          rejectionSubject = "Update on Your Special Artist Song — Payment ⚠️";
+          rejectionBody = specialArtistSongRejectedEmail(
+            userName,
+            transactionId,
+            reject_reason,
+            null,
+          );
+        } else if (place === "Registration") {
+          rejectionSubject = "Action Needed: Your Membership Payment Needs Attention ⚠️";
+          rejectionBody = signupPaymentRejectedEmail(userName, transactionId, reject_reason, null);
+        } else {
+          rejectionBody = paymentRejectedEmail(userName, transactionId, reject_reason);
+        }
+
         console.log("Sending payment rejection email to:", userEmail);
         const emailResult = await resend.emails.send({
           from: "OPH Community <creators@ophcommunity.org>",
           to: userEmail,
-          subject: "Payment Rejected",
-          html: paymentRejectedEmail(userName, transactionId, reject_reason),
+          subject: rejectionSubject,
+          html: rejectionBody,
         });
         console.log("Rejection email sent successfully:", emailResult);
       }
@@ -495,7 +529,7 @@ const updateEventPaymentSp = async (req, res) => {
           const emailResult = await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Event Successfully Booked!",
+            subject: "Your Event Booking Has Been Approved! 🕺!",
             html: eventBookingApprovedEmail(userName, transactionId, eventName),
           });
           console.log("✓✓✓ Email sent successfully!");
@@ -574,7 +608,7 @@ const updateEventPaymentSp = async (req, res) => {
           const emailResult = await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Event Registration Rejected",
+            subject: "Update on Your Event Booking — Payment ⚠️",
             html: paymentRejectedEmail(userName, transactionId, reject_reason),
           });
           console.log("✓✓✓ Event rejection email sent successfully!");
@@ -809,7 +843,7 @@ const setPaymentVerificationController = async (req, res) => {
           const emailResult = await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Date Booking Successful!",
+            subject: "📅 New Release Date Has Been Approved!",
             html: dateBookingApprovedEmail(userName, null, release_date),
           });
           console.log("Email sent successfully:", emailResult);
@@ -835,7 +869,7 @@ const setPaymentVerificationController = async (req, res) => {
           const emailResult = await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Date Booking Rejected",
+            subject: "Update on Your Date Booking — Payment ⚠️",
             html: paymentRejectedEmail(userName, null, reason),
           });
           console.log("Rejection email sent successfully:", emailResult);

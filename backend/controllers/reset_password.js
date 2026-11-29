@@ -53,7 +53,7 @@ const resetPassword = async (req, res) => {
     await resend.emails.send({
       from: 'OPH Community <creators@ophcommunity.org>',
       to: decoded.email,
-      subject: 'Password Reset Successful',
+      subject: '🗝️ Your Password Has Been Successfully Reset',
       html: passwordResetSuccessEmail('Artist'),
     });
 
