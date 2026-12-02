@@ -832,7 +832,7 @@ const DocumentationDetailsForm = () => {
               type="submit"
               className="w-full  my-4 bg-cyan-400 text-black rounded py-3 font-medium hover:bg-cyan-300 transition-colors duration-200"
             >
-              Submit
+              Submit for Review →
             </button>
             {/* {showMembershipForm && (
               <>

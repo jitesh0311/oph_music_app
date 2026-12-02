@@ -77,7 +77,7 @@ const ForgotPassword = () => {
                 : "bg-cyan-400 hover:bg-cyan-500"
             } text-gray-900 font-medium rounded-full transition-colors duration-200`}
           >
-            {isLoading ? "Sending..." : "SEND RESET LINK"}
+            {isLoading ? "Sending..."  : <span className="font-bold">SEND RESET LINK</span>}
           </button>
         </form>
 

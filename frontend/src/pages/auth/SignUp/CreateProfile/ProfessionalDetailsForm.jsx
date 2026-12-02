@@ -525,7 +525,7 @@ const ProfessionalDetailsForm = () => {
               <textarea
                 className="w-[95%] sm:w-96 md:w-full h-[150px]  border-l-[1px] border-t-[1px] border-r-[1px] backdrop-blur-md border-[#757475] px-4 py-2 text-white bg-[rgba(30,30,30,0.7)] rounded-2xl outline-none shadow-inner
                    focus:ring-2 focus:bg-[rgb(93 ,201,222,0.5)] outline-none  focus:border-[#5DC8DF]  transition duration-200"
-                placeholder="About you..."
+                placeholder="Tell us something about you…"
                 rows={6}
                 value={formData.bio}
                 onChange={(e) =>
@@ -578,7 +578,9 @@ const ProfessionalDetailsForm = () => {
                 htmlFor="photo-upload"
                 className="p-4 border-2 border-dashed border-gray-700 rounded flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span className="text-gray-400 text-sm">*Maximum 5 photos</span>
+                <span className="text-gray-400 text-sm">
+                  Maximum 5 photos *
+                </span>
               </label>
 
               {Array.isArray(formData.photos) && formData.photos.length > 0 && (
@@ -632,7 +634,7 @@ const ProfessionalDetailsForm = () => {
               ].map(({ platform, value, key }) => (
                 <div key={key} className="space-y-2">
                   <label className="block text-white mb-1 sm:mb-3 text-xs sm:text-base">
-                    Add {platform} URL:
+                    Add {platform}:
                   </label>
                   <input
                     type="text"
@@ -700,7 +702,7 @@ const ProfessionalDetailsForm = () => {
                 <>
                   <div className="space-y-2">
                     <label className="block text-white text-sm mb-1 sm:mb-3 text-xs sm:text-sm">
-                      Number of songs planning:{" "}
+                      Number of Songs You Plan: *{" "}
                       <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -720,7 +722,7 @@ const ProfessionalDetailsForm = () => {
 
                   <div className="w-full space-y-2">
                     <label className="block w-full mb-1 sm:mb-3 text-xs sm:text-sm">
-                      Song planning duration:{" "}
+                      Song Planning Duration: *{" "}
                       <span className="text-red-500">*</span>
                     </label>
                     <FilterSelect
@@ -751,7 +753,7 @@ const ProfessionalDetailsForm = () => {
                 type="submit"
                 className="w-full bg-cyan-400 text-black py-3 rounded-full hover:font-bold flex items-center  justify-center"
               >
-                Continue <span className="ml-2">→</span>
+                Next to Documentation <span className="ml-2">→</span>
               </button>
             </div>
           </form>

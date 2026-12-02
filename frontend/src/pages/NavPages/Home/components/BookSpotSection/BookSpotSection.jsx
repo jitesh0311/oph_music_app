@@ -39,7 +39,7 @@ const BookSpot = () => {
           }}
           className="w-full lg:w-[unset] bg-[#5DC9DE] hover:font-bold transition delay-300 text-black font-semibold py-3 px-8 rounded-full "
         >
-          BECOME A MEMBER
+          Take Your Stage
         </button>
       </div>
 

@@ -5,10 +5,7 @@ const MusicTasteSection = () => {
   const navigate = useNavigate();
   return (
     <div className="bg-black pt-[16px] lg:pt-16 pb-[16px] lg:pb-16">
-      <div
-        className="mx-auto px-[12px] lg:px-8"
-        style={{ maxWidth: "135rem" }}
-      >
+      <div className="mx-auto px-[12px] lg:px-8" style={{ maxWidth: "135rem" }}>
         {/* Desktop Layout */}
         <div
           className="hidden md:block relative overflow-hidden bg-gradient-to-r from-pink-500/20 to-blue-900/40 rounded-2xl"
@@ -45,7 +42,7 @@ const MusicTasteSection = () => {
                   onClick={() => navigate("/auth/signup")}
                   className="bg-cyan-400 hover:bg-cyan-300 text-black font-semibold py-3 px-8 rounded-full transition-colors duration-300 w-fit whitespace-nowrap shadow-lg"
                 >
-                  Book Your Spot - Sign Up Now
+                  Bring Your Music Home
                 </button>
               </div>
             </div>

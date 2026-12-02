@@ -195,7 +195,7 @@ const SignInForm = () => {
             } text-gray-900 font-medium rounded-full transition-colors duration-200`}
             disabled={loading}
           >
-            {loading ? "Logging In..." : "LOGIN"}
+            {loading ? "Logging In..." : <span className="font-bold">LOGIN</span>}
           </button>
         </form>
 

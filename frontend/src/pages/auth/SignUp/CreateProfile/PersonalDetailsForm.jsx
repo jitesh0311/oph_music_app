@@ -462,7 +462,7 @@ const PersonalDetailsForm = () => {
                 </div>
                 <input
                   type="tel"
-                  name="contactNumber"
+                  name="Phone Number *"
                   placeholder="000000000"
                   value={formData.contactNumber}
                   onChange={handleInputChange}
@@ -475,7 +475,7 @@ const PersonalDetailsForm = () => {
               <div>
                 <FilterSelect
                   value={formData.location}
-                  placeholder="Select Your State"
+                  placeholder={<span>Select Your Location <span className="text-red-500">*</span></span>}
                   ariaLabel="Location"
                   className="w-full h-12 border-l-[1px] border-t-[1px] border-r-[1px] backdrop-blur-md border-[#757475] px-4 text-white bg-[rgba(30,30,30,0.7)] rounded-full outline-none shadow-inner focus:ring-2 focus:border-[#5DC9DE] transition duration-200 cursor-pointer flex items-center justify-between gap-2"
                   options={indianStates}
@@ -503,7 +503,7 @@ const PersonalDetailsForm = () => {
                 type="submit"
                 className="w-full z-[1000] bg-[#5DC9DE] text-black  py-3 font-medium hover:font-semibold rounded-full transition-colors duration-200"
               >
-                Continue →
+                Next to Professional →
               </button>
             </form>
           </div>

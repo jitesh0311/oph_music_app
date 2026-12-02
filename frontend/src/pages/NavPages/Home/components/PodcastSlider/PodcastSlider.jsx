@@ -427,7 +427,7 @@ function PodcastSlider({ searchText, title }) {
         )}
         <div className="text-center mt-6 relative z-10 lg:mb-4">
           <a
-            onClick={() => navigate("/auth/signup")}
+            onClick={() => navigate("/resources/music-learning-education")}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full lg:w-[unset] bg-[#5DC9DE] text-black font-semibold text-sm min-[390px]:text-base py-3 px-8 rounded-full hover:font-bold transition delay-300 pointer-events-auto"

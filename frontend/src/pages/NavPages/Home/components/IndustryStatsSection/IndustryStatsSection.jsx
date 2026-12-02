@@ -83,7 +83,7 @@ const IndustryStats = () => {
       <div className="lg:container lg:mx-auto">
         <div>
           <h2 className="text-3xl lg:text-6xl font-bold mb-[20px] lg:mb-8">
-            THE PROMISES THAT MATTER
+            THE PROMISES THAT MATTERS
             <br />
             <span className="text-[#5DC9DE]"> NO HIDDEN CONDITIONS.{" "}</span>
            WHERE YOU CAN SEE IT.

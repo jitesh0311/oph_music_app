@@ -144,7 +144,7 @@ const TipsSlider = () => {
           </h2>
           <p className="text-gray-400 max-w-4xl">
             The struggle. The first song. The first earning. The first stage. No
-            perfect setups. No overnight-success. Just artists in their own
+            perfect setups. No overnight - success. Just artists in their own
             spaces, sharing how they started, what they earned, what went wrong,
             and what they wish they knew earlier.
           </p>

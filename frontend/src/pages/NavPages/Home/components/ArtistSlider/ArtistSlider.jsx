@@ -259,10 +259,8 @@ const ArtistSlider = ({
         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-8 sm:mb-16">
           <div className="text-left px-3 p-0 lg:max-w-6xl">
             <h2 className="text-2xl lg:text-5xl font-black mb-3 uppercase tracking-tight text-[#5DC9DE] leading-tight">
-              Find the Right Artist in Seconds{" "}
-              <span className="text-[#FFFFFF]">
-                Already Part of the Family.
-              </span>
+              FIND THE RIGHT ARTIST IN SECONDS. ALREADY PART OF THE FAMILY.
+              READY TO MEET THEM?
             </h2>
             <p className="text-gray-400 text-sm sm:text-base">
               No chasing Instagram DMs. No searching for an agent. No one taking

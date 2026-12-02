@@ -36,12 +36,12 @@ const WhatWeProvide = () => {
           <h2 className="text-4xl lg:text-5xl font-bold">
             A Home Built Around{" "}
             <span className="text-[#5DC9DE]">What Artists Actually Need.</span>
-          </h2> 
+          </h2>
           <p className="text-gray-400">
             Every Artist’s Needs are Different. Choose the Path that fits you.
-            We have built the Community around what actually helps you Create,
-            Connect, Grow, and Earn — without providing you things you’ll never
-            have a use for.
+            We have built the Community around what actually helps you{" "}
+            <strong>Create, Connect, Grow, and Earn</strong> — without providing
+            you things you’ll never have a use for.
           </p>
           {/* <p className="text-gray-400">
           OPH Community is a unified platform that relieves artists of the burden of juggling multiple services. We empowers artists by providing them with essential tools, 
