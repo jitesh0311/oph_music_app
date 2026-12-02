@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const { Resend } = require('resend');
 const user_details = require('../model/forgot_password');
-const { forgotPasswordEmail, passwordResetSuccessEmail } = require('../utils/emailTemplates');
+const { forgotPasswordEmail } = require('../utils/emailTemplates');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -43,13 +43,11 @@ const forgotPassword = async (req, res) => {
     const emailResult = await resend.emails.send({
       from: 'OPH Community <creators@ophcommunity.org>',
       to: artistData.email,
-      subject: 'Reset Your Password – Lets Get You Back In!',
+      subject: '🖐️ Reset Your OPH Community Password',
       html: forgotPasswordEmail(artistData.name || artistData.full_name || "Artist", resetLink),
     });
 
-    console.log("Email result:", JSON.stringify(emailResult, null, 2));
-
-
+    console.log("Email sent successfully:", emailResult);
 
     res.json({
       success: true,

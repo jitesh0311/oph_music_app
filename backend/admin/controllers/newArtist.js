@@ -167,7 +167,7 @@ const updateStatus = async (req, res) => {
         const emailResult = await resend.emails.send({
           from: "OPH Community <creators@ophcommunity.org>",
           to: userEmail,
-          subject: "Congratulations! Your Documents are Verified",
+          subject: "💌 Your All Documents Have Been Successfully Verified!",
           html: allDocumentsVerifiedEmail(userName)
         });
         console.log("Congratulations email sent successfully:", emailResult);
@@ -181,6 +181,8 @@ const updateStatus = async (req, res) => {
     }
 
     // Check each table for rejection and approval
+    // Skip individual step approval emails if overall is already approved/completed (allDocumentsVerifiedEmail already sent)
+    const isFullyApproved = appStatus[0]?.overall_status === "approved" || appStatus[0]?.overall_status === "completed";
     const userEmail = userDetails[0]?.email;
     const userName = userDetails[0]?.full_name;
 
@@ -190,16 +192,16 @@ const updateStatus = async (req, res) => {
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Personal Details Rejected",
+        subject: "Action Required: Update Your Personal Details",
         html: personalDetailsRejectedEmail(userName, userDetails[0]?.reject_reason)
       });
       console.log("Personal rejection email sent:", emailResult);
-    } else if (userDetails[0]?.step_status === "approved" && userEmail) {
+    } else if (userDetails[0]?.step_status === "approved" && userEmail && !isFullyApproved) {
       console.log("Personal details approved, sending email...");
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Personal Details Approved!",
+        subject: "👤 Your Personal Details Have Been Approved!",
         html: personalDetailsApprovedEmail(userName)
       });
       console.log("Personal approval email sent:", emailResult);
@@ -215,16 +217,16 @@ const updateStatus = async (req, res) => {
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Professional Details Rejected",
+        subject: "Action Required: Update Your Professional Details",
         html: professionalDetailsRejectedEmail(userName, professionalDetails[0]?.reject_reason)
       });
       console.log("Professional rejection email sent:", emailResult);
-    } else if (professionalDetails[0]?.step_status === "approved" && userEmail) {
+    } else if (professionalDetails[0]?.step_status === "approved" && userEmail && !isFullyApproved) {
       console.log("Professional details approved, sending email...");
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Professional Details Approved!",
+        subject: "💼 Your Professional Details Have Been Approved!",
         html: professionalDetailsApprovedEmail(userName)
       });
       console.log("Professional approval email sent:", emailResult);
@@ -240,16 +242,16 @@ const updateStatus = async (req, res) => {
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Documentation Details Rejected",
+        subject: "Action Required: Update Your Documentation Details",
         html: documentationDetailsRejectedEmail(userName, documentationDetails[0]?.reject_reason)
       });
       console.log("Documentation rejection email sent:", emailResult);
-    } else if (documentationDetails[0]?.step_status === "approved" && userEmail) {
+    } else if (documentationDetails[0]?.step_status === "approved" && userEmail && !isFullyApproved) {
       console.log("Documentation details approved, sending email...");
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "Documentation Details Approved!",
+        subject: "🪴 Your Documentation Details Have Been Approved!",
         html: documentationDetailsApprovedEmail(userName)
       });
       console.log("Documentation approval email sent:", emailResult);

@@ -20,7 +20,7 @@ const insertContactUs = async (req, res) => {
         const emailResult = await resend.emails.send({
           from: 'OPH Community <creators@ophcommunity.org>',
           to: email,
-          subject: 'Thank You for Contacting OPH Community!',
+          subject: '💙 OPH Community Received Your Message',
           html: contactFormConfirmationEmail(name, email, phone, instagram_handle, description)
         });
         console.log("✓✓✓ Contact form confirmation email sent successfully!");

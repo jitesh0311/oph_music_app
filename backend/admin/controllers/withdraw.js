@@ -48,7 +48,7 @@ const updateWithdrawStatus = async (req, res) => {
           await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Withdrawal Request Approved!",
+            subject: "💰 Your Income Withdrawal Request Has Been Approved!",
             html: paymentApprovedEmail(userName, withdrawal_id, amount),
           });
           console.log("Withdrawal approval email sent to:", userEmail);
@@ -56,7 +56,7 @@ const updateWithdrawStatus = async (req, res) => {
           await resend.emails.send({
             from: "OPH Community <creators@ophcommunity.org>",
             to: userEmail,
-            subject: "Withdrawal Request Rejected",
+            subject: "💙 Update on Your Income Withdrawal Request",
             html: paymentRejectedEmail(userName, withdrawal_id, reason, amount),
           });
           console.log("Withdrawal rejection email sent to:", userEmail);
