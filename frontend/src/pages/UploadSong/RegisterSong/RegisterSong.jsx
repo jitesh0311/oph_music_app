@@ -1003,7 +1003,7 @@ export default function RegisterSongForm() {
               <input
                 type="text"
                 name="name"
-                placeholder="We Are The Best"
+                placeholder="Dilruba Dilnasheen"
                 value={formData.name}
                 onChange={handleChange}
                 className="w-full bg-gray-800/50 border border-gray-700 rounded-full p-3 focus:outline-none focus:border-cyan-400"
@@ -1047,7 +1047,7 @@ export default function RegisterSongForm() {
             {/* Video Type */}
             <div className="space-y-2 mb-2">
               <label className="block">
-                Music video or lyrical video
+                Music Video or Lyrical Video
                 <span className="text-red-500">*</span>
               </label>
 
@@ -1080,7 +1080,7 @@ export default function RegisterSongForm() {
             {projectType !== "new project" && (
               <div className="space-y-2">
                 <span className="text-gray-400">
-                  *Please confirm whether this song is already available on any music platform, or the beats used is a Free-for-Profit Beats.{" "}
+                  *Please confirm whether this song is already available on any music platform, or the beats used are Free-for-Profit Beats.{" "}
                 </span>
                 <label className="block">
                   Select the Answer that Applies to the Song:
@@ -1135,7 +1135,7 @@ export default function RegisterSongForm() {
                   <input
                     type="text"
                     name="cp_line"
-                    placeholder="We Are The Best"
+                    placeholder="Dilruba Dilnasheen"
                     value={`${artistName} - ${stageName}`}
                     onChange={handleChange}
                     className="w-full bg-gray-800/50 border border-gray-700 rounded-full p-3 focus:outline-none focus:border-cyan-400"
@@ -1153,7 +1153,7 @@ export default function RegisterSongForm() {
                   <input
                     type="text"
                     name="p_line"
-                    placeholder="We Are The Best"
+                    placeholder="Dilruba Dilnasheen"
                     value={`${artistName} - ${stageName}`}
                     onChange={handleChange}
                     className="w-full bg-gray-800/50 border border-gray-700 rounded-full p-3 focus:outline-none focus:border-cyan-400"
@@ -1220,7 +1220,7 @@ export default function RegisterSongForm() {
                         className="text-cyan-400 bg-gray-800 border-gray-700 focus:ring-cyan-400"
                         disabled={songReg}
                       />
-                      <span>{songRegAmount} - Song Registration fees </span>
+                      <span>{songRegAmount} - Song Registration Fee </span>
                     </label>
                   </div>
                 )}

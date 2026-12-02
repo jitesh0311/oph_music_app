@@ -148,7 +148,7 @@ const SongDetails = () => {
           <NavbarRight />
         </div>
         <h2 className="text-[#5DC9DE] text-xl md:text-3xl font-bold uppercase drop-shadow-[0_0_15px_rgba(34,211,238,1)]">
-          SONG DETAILS
+          YOUR SONG DETAILS
         </h2>
         <div className="hidden lg:block">
           <NavbarRight />
@@ -221,7 +221,7 @@ const SongDetails = () => {
       {/* RELEASE DETAILS */}
       <div className="mt-[24px] md:mt-12">
         <h2 className="text-xl md:text-3xl font-bold mb-8 text-cyan-300 drop-shadow-[0_0_15px_rgba(34,211,238,1)]">
-          Song DETAILS:
+          RELEASE DETAILS:
         </h2>
 
         {/* Desktop */}

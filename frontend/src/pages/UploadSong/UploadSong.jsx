@@ -184,7 +184,7 @@ export default function UploadSongs() {
             <NavbarRight />
           </div>
           <h2 className="text-[#5DC9DE] text-2xl sm:text-3xl font-bold uppercase drop-shadow-[0_0_15px_rgba(34,211,238,1)]">
-            UPLOAD SONGS
+            UPLOAD YOUR SONGS
           </h2>
           <div className="hidden lg:block">
             <NavbarRight />
@@ -240,14 +240,14 @@ export default function UploadSongs() {
             onClick={() => handleProjectClick("new project")}
             className="w-full px-6 py-3 rounded-full border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10 transition-colors"
           >
-            REGISTER YOUR NEW SONG
+            New Project
           </button>
 
           <button
             onClick={() => handleProjectClick("hybrid project")}
             className="w-full px-6 py-3 rounded-full border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10 transition-colors"
           >
-            REGISTER YOUR HYBRID SONG
+            Hybrid Project
           </button>
 
           <button

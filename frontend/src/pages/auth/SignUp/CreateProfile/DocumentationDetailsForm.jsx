@@ -536,7 +536,14 @@ const DocumentationDetailsForm = () => {
   // Rest of the component remains the same, but add ProfileFormHeader:
   return (
     <div className="relative bg-cover bg-center">
-      {loading && <Loading />}
+      {loading && (
+        <div className="fixed inset-0 bg-black/80 flex flex-col items-center justify-center z-50">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-400"></div>
+          <p className="mt-4 text-cyan-400 text-center">
+            📑 A few final steps before you become part of the family.
+          </p>
+        </div>
+      )}
 
       <img
         src={MusicBg}
@@ -765,7 +772,9 @@ const DocumentationDetailsForm = () => {
                 ariaLabel="Bank Name"
                 className="w-full h-10 flex items-center justify-between bg-transparent rounded-xl px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-colors bg-gradient-to-b from-white/20 to-white/5 border-t border-l border-r border-white/20 border-b-transparent shadow-lg cursor-pointer"
                 options={banks.map((b) => ({ value: b.name, label: b.name }))}
-                onChange={(val) => setFormData((prev) => ({ ...prev, bankName: val }))}
+                onChange={(val) =>
+                  setFormData((prev) => ({ ...prev, bankName: val }))
+                }
               />
               <input
                 type="text"

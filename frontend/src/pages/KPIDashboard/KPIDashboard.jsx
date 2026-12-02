@@ -316,8 +316,8 @@ export default function KPIDashboard() {
               <Chart
                 type="bar"
                 data={kpiData?.performanceData || []}
-                title="Overall performance"
-                subtitle="Combined metrics"
+                title="Overall Performance"
+                subtitle="Combined Metrics"
                 colors={["#a855f7", "#22d3ee", "#f97316"]}
                 stacked={true}
                 showLegend={true}
@@ -331,8 +331,8 @@ export default function KPIDashboard() {
               data={kpiData?.trafficData || []}
               title={
                 isSpecialArtist
-                  ? "Artist page traffic (monthly)"
-                  : "Website Artist page traffic"
+                  ? "Artist Page Traffic (Monthly)"
+                  : "Website Artist Page Traffic"
               }
               subtitle="In Numbers"
               metric={kpiData?.trafficData.reduce(
@@ -378,7 +378,7 @@ export default function KPIDashboard() {
             <Chart
               type="bar"
               data={kpiData?.eventsData || []}
-              title="Event participation (Only Approved)"
+              title="Event Participation (Only Approved)"
               subtitle="In Numbers"
               metric={`${kpiData?.eventsData.reduce(
                 (sum, item) => sum + item.value,

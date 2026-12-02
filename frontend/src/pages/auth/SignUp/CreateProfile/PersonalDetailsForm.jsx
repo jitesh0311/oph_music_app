@@ -336,7 +336,15 @@ const PersonalDetailsForm = () => {
 
   return (
     <div className="relative bg-cover bg-center">
-      {loading && <Loading />}
+      {loading && (
+        <div className="fixed inset-0 bg-black/80 flex flex-col items-center justify-center z-50">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-400"></div>
+          <p className="mt-4 text-cyan-400 text-center">
+            👋 Getting to know the artist behind the music. Every music journey
+            starts somewhere. Let’s get yours started.
+          </p>
+        </div>
+      )}
 
       <img
         src={MusicBg}
@@ -471,7 +479,9 @@ const PersonalDetailsForm = () => {
                   ariaLabel="Location"
                   className="w-full h-12 border-l-[1px] border-t-[1px] border-r-[1px] backdrop-blur-md border-[#757475] px-4 text-white bg-[rgba(30,30,30,0.7)] rounded-full outline-none shadow-inner focus:ring-2 focus:border-[#5DC9DE] transition duration-200 cursor-pointer flex items-center justify-between gap-2"
                   options={indianStates}
-                  onChange={(val) => setFormData((prev) => ({ ...prev, location: val }))}
+                  onChange={(val) =>
+                    setFormData((prev) => ({ ...prev, location: val }))
+                  }
                 />
               </div>
 

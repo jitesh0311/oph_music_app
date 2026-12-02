@@ -118,10 +118,10 @@ function Leaderboard({ leaderboardData, artistId }) {
               {meRankValid != null ? meRankValid : "–"}
             </span>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">Your Position</p>
+              <p className="text-xs font-semibold tracking-wide text-gray-400">Your Position</p>
               {meRankValid != null ? (
                 <p className="text-lg font-bold text-white">
-                  #{meRankValid} <span className="font-normal text-gray-400">on the community leaderboard</span>
+                  #{meRankValid} <span className="font-normal text-gray-400">on the Community Leaderboard</span>
                 </p>
               ) : (
                 <p className="text-sm text-gray-400">Not on the leaderboard yet</p>

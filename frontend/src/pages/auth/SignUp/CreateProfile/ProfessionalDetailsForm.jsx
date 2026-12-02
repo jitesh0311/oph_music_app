@@ -441,7 +441,14 @@ const ProfessionalDetailsForm = () => {
   };
   return (
     <div className="relative bg-cover bg-center">
-      {loading && <Loading />}
+      {loading && (
+        <div className="fixed inset-0 bg-black/80 flex flex-col items-center justify-center z-50">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-cyan-400"></div>
+          <p className="mt-4 text-cyan-400 text-center">
+            🎤 Every artist has a story. Let’s bring yours into focus.
+          </p>
+        </div>
+      )}
 
       <img
         src={MusicBg}
@@ -489,12 +496,24 @@ const ProfessionalDetailsForm = () => {
                   Profession: <span className="text-red-500">*</span>{" "}
                 </label>
                 <FilterSelect
-                  value={professions.find((p) => p.id == formData.profession)?.name || ""}
-                  placeholder={professionsLoading ? "Loading professions..." : "Select Profession"}
+                  value={
+                    professions.find((p) => p.id == formData.profession)
+                      ?.name || ""
+                  }
+                  placeholder={
+                    professionsLoading
+                      ? "Loading professions..."
+                      : "Select Profession"
+                  }
                   ariaLabel="Profession"
                   className="w-full h-12 border-l-[1px] border-t-[1px] border-r-[1px] backdrop-blur-md border-[#757475] px-4 text-white bg-[rgba(30,30,30,0.7)] rounded-full outline-none shadow-inner focus:ring-2 focus:border-[#5DC8DF] transition duration-200 cursor-pointer flex items-center justify-between gap-2"
-                  options={professions.map((p) => ({ value: String(p.id), label: p.name }))}
-                  onChange={(val) => setFormData((prev) => ({ ...prev, profession: val }))}
+                  options={professions.map((p) => ({
+                    value: String(p.id),
+                    label: p.name,
+                  }))}
+                  onChange={(val) =>
+                    setFormData((prev) => ({ ...prev, profession: val }))
+                  }
                 />
               </div>
             </div>
@@ -638,7 +657,9 @@ const ProfessionalDetailsForm = () => {
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-8">
                 <div className="space-y-2">
-                  <label className="block text-white text-sm mb-1 sm:mb-3 text-xs sm:text-sm">Years</label>
+                  <label className="block text-white text-sm mb-1 sm:mb-3 text-xs sm:text-sm">
+                    Years
+                  </label>
                   <input
                     type="number"
                     min={0}
@@ -712,7 +733,12 @@ const ProfessionalDetailsForm = () => {
                         { value: "quarterly", label: "Per Quarterly" },
                         { value: "yearly", label: "Per Yearly" },
                       ]}
-                      onChange={(val) => setFormData((prev) => ({ ...prev, songPlanningDuration: val }))}
+                      onChange={(val) =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          songPlanningDuration: val,
+                        }))
+                      }
                     />
                   </div>
                 </>

@@ -35,7 +35,7 @@ const PaymentScreen = () => {
     paymentRepayAmount,
     backPath,
     returnPath,
-    heading = "Payment Required",
+    heading = "Release Date Blocking Fee",
     lyrical_services = false,
     isFixingRejected = false,
   } = location.state || {};
@@ -429,7 +429,7 @@ const PaymentScreen = () => {
           if (CalenderRes.data.success) {
             navigate("/dashboard/success", {
               state: {
-                heading: "Your date blocked successfully!",
+                heading: "This Date is Now Officially Yours!",
                 btnText: "View Calendar",
                 redirectTo: "/dashboard/time-calendar",
               },
@@ -738,7 +738,7 @@ const PaymentScreen = () => {
         </div>
       )}
       <div className="bg-black min-h-[100vh] text-white flex flex-col items-center justify-center px-[16px] py-[16px] md:p-8">
-        <h1 className="text-cyan-400 text-xl font-extrabold mb-4 drop-shadow-[0_0_15px_rgba(34,211,238,1)] text-center sm:pt-0 pt-8">
+        <h1 className="text-cyan-400 text-xl font-extrabold mb-4 drop-shadow-[0_0_15px_rgba(34,211,238,1)] text-center sm:pt-0 pt-8 w-[100%] max-w-[380px]">
           {heading}{" "}
           <span className="text-cyan-400">
             {from === "Release date change"

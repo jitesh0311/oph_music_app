@@ -202,11 +202,11 @@ function PodcastSlider({ searchText, title }) {
           </h2>
         ) : (
           <h1 className="text-xl lg:text-4xl font-bold text-center mb-8 leading-tight uppercase mt-2">
-            Your Guide to Being Part of this Community.
-            <br />
+            UNFILTERED MUSIC DISCUSSIONS
+            {/* <br />
             <span className="text-[#5DC9DE]">
               Learn. Participate. Grow With Your Music Family.
-            </span>
+            </span> */}
           </h1>
         )}
       </div>

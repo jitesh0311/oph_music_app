@@ -849,7 +849,7 @@ class PaymentService {
 
       return {
         success: true,
-        message: "Payment ID sent for verification",
+        message: "Your Date Is Reserved. It Will Be Officially Yours Once Approved.",
         step: navTo,
         nextRejectedSection: nextRejectedSection,
         redirectPath: redirectPath,

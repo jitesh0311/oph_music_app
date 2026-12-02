@@ -11,7 +11,9 @@ const Notification = () => {
   const { headers, ophid, setHasNewNotification } = useArtist();
   const [notifications, setNotifications] = useState([]);
 
-  const formatTitle = (title) => {
+  const formatTitle = (title = "") => {
+    title = title?.toString() ?? "";
+
     let newTitle = "";
 
     if (
@@ -30,10 +32,8 @@ const Notification = () => {
     } else if (title.toLowerCase().includes("audio has been rejected for")) {
       const match = title.match(/for\s*(.*)$/);
 
-      newTitle = `Audio has been Rejected for ${match[1]}. Check the Reason and Resubmit.`;
-    } else if (
-      title.toLowerCase().includes("video has been approved for")
-    ) {
+      newTitle = `Audio has been Rejected for ${match?.[1] ?? ""}. Check the Reason and Resubmit.`;
+    } else if (title.toLowerCase().includes("video has been approved for")) {
       newTitle =
         "Great News ! Video Details Passed. Video has been Approved for Your Song. 🎉";
     } else if (
@@ -54,7 +54,7 @@ const Notification = () => {
       title.toLowerCase().includes("registration approved")
     ) {
       const eventName =
-        title.match(/Event\s+"(.*?)"\s+Registration/)?.[1] || "";
+        title.match(/Event\s+"(.*?)"\s+Registration/)?.[1] ?? "";
 
       newTitle = `Event “${eventName}” Registration Approved ! 🎉`;
     } else if (
@@ -62,7 +62,7 @@ const Notification = () => {
       title.toLowerCase().includes("registration rejected")
     ) {
       const eventName =
-        title.match(/Event\s+"(.*?)"\s+Registration/)?.[1] || "";
+        title.match(/Event\s+"(.*?)"\s+Registration/)?.[1] ?? "";
 
       newTitle = `Event “${eventName}” Registration Rejected.`;
     } else if (
@@ -70,7 +70,7 @@ const Notification = () => {
       title.toLowerCase().includes("unlocked")
     ) {
       const eventName =
-        title.match(/Publishing\s+"(.*?)"\s+Unlocked/)?.[1] || "";
+        title.match(/Publishing\s+"(.*?)"\s+Unlocked/)?.[1] ?? "";
 
       newTitle = `TV Publishing “${eventName}” Content is Unlocked! 📺`;
     } else if (
@@ -78,7 +78,7 @@ const Notification = () => {
       title.toLowerCase().includes("accepted")
     ) {
       const eventName =
-        title.match(/Publishing\s+"(.*?)"\s+Accepted/)?.[1] || "";
+        title.match(/Publishing\s+"(.*?)"\s+Accepted/)?.[1] ?? "";
 
       newTitle = `TV Publishing “${eventName}” Content is Approved! 🎉`;
     } else if (
@@ -86,7 +86,7 @@ const Notification = () => {
       title.toLowerCase().includes("rejected")
     ) {
       const eventName =
-        title.match(/Publishing\s+"(.*?)"\s+Rejected/)?.[1] || "";
+        title.match(/Publishing\s+"(.*?)"\s+Rejected/)?.[1] ?? "";
 
       newTitle = `TV Publishing “${eventName}” Content is Rejected!`;
     } else if (
@@ -116,20 +116,19 @@ const Notification = () => {
     ) {
       newTitle = `Your Professional Profile Has Been Updated! ✒️`;
     } else if (
-      title
-        .toLowerCase()
-        .includes("your documentation has been updated")
+      title.toLowerCase().includes("your documentation has been updated")
     ) {
       newTitle = `Your Documentation Profile Has Been Updated! ✒️`;
-    }
-    else {
+    } else {
       newTitle = title;
     }
 
     return newTitle;
   };
 
-  const formatMessage = (message) => {
+  const formatMessage = (message = "") => {
+    message = message?.toString() ?? "";
+
     console.log(message);
 
     let newMessage = "";
@@ -142,10 +141,10 @@ const Notification = () => {
     } else if (
       message.toLowerCase().includes("has been rejected for song registration")
     ) {
-      let newMessageArr = message.split(" ");
+      const newMessageArr = message.split(" ");
       const match = message.match(/to\s*(.*)$/);
 
-      newMessage = `Payment Update: Your song registration payment was rejected. Transaction ID: ${newMessageArr[5]}. Reason: ${match[1]}`;
+      newMessage = `Payment Update: Your song registration payment was rejected. Transaction ID: ${newMessageArr?.[5] ?? "N/A"}. Reason: ${match?.[1] ?? "Not specified"}`;
     } else if (
       message.toLowerCase().includes("audio for your song") &&
       message.toLowerCase().includes("was approved")
@@ -158,12 +157,8 @@ const Notification = () => {
       const messageArr = message.split(" ");
       const match = message.match(/to\s*(.*)$/);
 
-      newMessage = `Audio Update: Audio of your song ${messageArr[4]} was rejected due to ${match[1]}`;
-    } else if (
-      message
-        .toLowerCase()
-        .includes("video for your song")
-    ) {
+      newMessage = `Audio Update: Audio of your song ${messageArr?.[4] ?? ""} was rejected due to ${match?.[1] ?? "Not specified"}`;
+    } else if (message.toLowerCase().includes("video for your song")) {
       newMessage = "Your music journey just got another green light.";
     } else if (
       message
@@ -172,7 +167,7 @@ const Notification = () => {
     ) {
       const match = message.match(/to\s*(.*)$/);
 
-      newMessage = `Video Update: Video of your song was rejected due to: ${match[1]}`;
+      newMessage = `Video Update: Video of your song was rejected due to: ${match?.[1] ?? "Not specified"}`;
     } else if (
       message.toLowerCase().includes("your date booking for") &&
       message.toLowerCase().includes("has been approved")
@@ -184,9 +179,8 @@ const Notification = () => {
       message.toLowerCase().includes("has been rejected:")
     ) {
       const match = message.match(/rejected:\s*(.*)$/);
-      console.log(match);
 
-      newMessage = `Your date booking for has been rejected due to: ${match[1]}. Don’t worry. Check your mail.`;
+      newMessage = `Your date booking for has been rejected due to: ${match?.[1] ?? "Not specified"}. Don’t worry. Check your mail.`;
     } else if (
       message.toLowerCase().includes("your registration for") &&
       message.toLowerCase().includes("has been approved. you're all set!")
@@ -198,26 +192,26 @@ const Notification = () => {
     ) {
       const match = message.match(/rejected:\s*(.*)$/);
 
-      newMessage = `Your registration for this event has been rejected due to: ${match[1]}`;
+      newMessage = `Your registration for this event has been rejected due to: ${match?.[1] ?? "Not specified"}`;
     } else if (
       message.toLowerCase().includes("your tv publishing content for") &&
       message.toLowerCase().includes("has been unlocked by admin.")
     ) {
-      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] || "";
+      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] ?? "";
 
       newMessage = `Your TV publishing content “${eventName}” is eligible and ready for the next step.`;
     } else if (
       message.toLowerCase().includes("your tv publishing content for") &&
       message.toLowerCase().includes("has been accepted by admin.")
     ) {
-      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] || "";
+      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] ?? "";
 
       newMessage = `Your TV publishing content “${eventName}” has reviewed and accepted by the Admin.`;
     } else if (
       message.toLowerCase().includes("your tv publishing content for") &&
       message.toLowerCase().includes("has been rejected by admin.")
     ) {
-      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] || "";
+      const eventName = message.match(/for\s+"(.*?)"\s+has/)?.[1] ?? "";
 
       newMessage = `Your TV publishing content “${eventName}” is rejected and read the review feedback.`;
     } else if (
@@ -232,7 +226,7 @@ const Notification = () => {
       message.toLowerCase().includes("ticket") &&
       message.toLowerCase().includes("was updated with a resolution.")
     ) {
-      const eventName = message.match(/Ticket\s+(.*?)\s+was/)?.[1] || "";
+      const eventName = message.match(/Ticket\s+(.*?)\s+was/)?.[1] ?? "";
 
       newMessage = `Ticket ${eventName} has been updated with a resolution.`;
     } else if (
@@ -250,7 +244,8 @@ const Notification = () => {
           "has been rejected for special artist song registration due to not proper.",
         )
     ) {
-      const eventName = message.match(/ID:\s+(.*?)\s+has/)?.[1] || "";
+      const eventName = message.match(/ID:\s+(.*?)\s+has/)?.[1] ?? "";
+
       newMessage = `Your payment could not be approved for the Profile Song Registration with Transaction ID: ${eventName}`;
     } else if (
       message
@@ -276,8 +271,7 @@ const Notification = () => {
         )
     ) {
       newMessage = `Your profile details have been updated by our Admin Team in accordance with your submitted request or an administrative decision, as applicable, and in compliance with the applicable Terms & Conditions (T&C).`;
-    }
-    else{
+    } else {
       newMessage = message;
     }
 
@@ -356,7 +350,7 @@ const Notification = () => {
           <h3 className="text-white font-medium mb-1">
             {formatTitle(note.title)}
           </h3>
-          <p className="text-gray-400 text-sm">{formatMessage(note.message)}</p> 
+          <p className="text-gray-400 text-sm">{formatMessage(note.message)}</p>
 
           {note.link && (
             <span

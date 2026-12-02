@@ -307,7 +307,7 @@ export default function TVPublishing() {
                   }}
                 />
                 <span
-                  className={`px-4 mx-10 py-1 rounded-full text-sm border ${getStatusColor(
+                  className={`mt-[10px] px-4  py-1 rounded-full text-sm border ${getStatusColor(
                     selectedContent?.status,
                   )}`}
                 >
@@ -337,7 +337,7 @@ export default function TVPublishing() {
                               {selectedContent.reason}
                             </p>
                             <p className="text-yellow-400 text-sm mt-2">
-                              Please reupload your files and resubmit.
+                              Please Re-Submit your File.
                             </p>
                           </div>
                         )}
@@ -349,7 +349,7 @@ export default function TVPublishing() {
                               ❌ This content was rejected.
                             </p>
                             <p className="text-yellow-400 text-sm mt-2">
-                              Please reupload your files and resubmit.
+                             Please Re-Submit your File.
                             </p>
                           </div>
                         )}

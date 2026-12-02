@@ -1199,7 +1199,7 @@ export default function AudioMetadataForm() {
                 {/* Audio File Upload */}
                 <div className="space-y-2">
                   <label className="block">
-                    Audio File <span className="text-red-500">*</span>
+                    Select the Audio File <span className="text-red-500">*</span>
                   </label>
                   <div
                     onClick={handleDivClick}

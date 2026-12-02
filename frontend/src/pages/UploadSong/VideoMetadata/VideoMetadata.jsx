@@ -910,10 +910,10 @@ export default function VideoMetadataForm() {
           <div className="space-y-8 max-w-[780px] w-full">
             <div className="rounded-2xl border-2 border-cyan-500/50 bg-gray-900/70 px-10 py-12 px-[16px] sm:px-14 sm:py-16 min-h-[220px] sm:min-h-[260px] flex flex-col justify-center shadow-[0_0_40px_rgba(34,211,238,0.12)] ">
               <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-cyan-300 leading-snug">
-                Video details have been submitted successfully.
+                Video Data Has Been Submitted Successfully.
               </p>
               <p className="mt-5 sm:mt-6 text-gray-400 text-base sm:text-lg md:text-xl max-w-3xl">
-                Proceed to payment to continue your registration.
+                Please Proceed to Pay and Continue Your Registration.
               </p>
             </div>
             <button
@@ -934,7 +934,7 @@ export default function VideoMetadataForm() {
               }
               className="w-full max-w-4xl bg-cyan-400 text-gray-900 rounded-full py-4 text-lg font-semibold hover:bg-cyan-300 transition-colors"
             >
-              Pay now
+              Pay Now
             </button>
           </div>
         ) : (
@@ -946,10 +946,10 @@ export default function VideoMetadataForm() {
               <div className="text-center py-4 min-h-[calc(100dvh-170px)] flex justify-center items-center flex-col">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-400 mx-auto"></div>
                 <p className="mt-2 text-cyan-400 max-w-[800px]">
-                  India's First Music Community Platform - Somewhere out there,
-                  someone could be looking for exactly what you create. We’re
-                  building a community helps discover artists, opportunities,
-                  and grow together.
+                  🌟 India's First Music Community Platform - Somewhere out
+                  there, someone could be looking for exactly what you create.
+                  We’re building a community that helps discover artists,
+                  opportunities, and grow together.
                 </p>
               </div>
             )}
