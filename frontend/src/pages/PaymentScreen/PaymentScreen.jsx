@@ -754,9 +754,6 @@ const PaymentScreen = () => {
             className="w-48 h-48 drop-shadow-[0_0_15px_rgb(252 253 253 / 45%))]"
           />
           <h2 className="text-xl text-center">
-            One Time Membership Fee — ₹2999/- or ₹1499/-
-          </h2>
-          <h2 className="text-xl text-center">
             SCAN QR AND PAY WITH ANY UPI APPS
           </h2>
           <div className="text-gray-400 text-sm text-center">
