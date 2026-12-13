@@ -85,8 +85,10 @@ const IndustryStats = () => {
           <h2 className="text-3xl lg:text-6xl font-bold mb-[20px] lg:mb-8">
             THE PROMISES THAT MATTERS
             <br />
-            <span className="text-[#5DC9DE]"> NO HIDDEN CONDITIONS.{" "}</span>
-           WHERE YOU CAN SEE IT.
+            <span className="text-white lg:text-[#5DC9DE]">
+              NO HIDDEN CONDITIONS.{" "}
+            </span>
+            WHERE YOU CAN SEE IT.
           </h2>
 
           <div className="lg:flex justify-between">
@@ -114,9 +116,8 @@ const IndustryStats = () => {
                 }
               >
                 <h3
-                  className={`text-3xl lg:text-4xl font-bold mb-3 ${
-                    index === 1 ? "text-[#5DC9DE]" : "text-white"
-                  }`}
+                  className={`text-3xl lg:text-4xl font-bold mb-3 ${index === 1 ? "text-[#5DC9DE]" : "text-white"
+                    }`}
                 >
                   {stat.value}
                 </h3>

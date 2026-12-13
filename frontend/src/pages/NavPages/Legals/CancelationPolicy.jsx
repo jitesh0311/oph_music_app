@@ -14,76 +14,219 @@ const CancellationPolicy = () => {
     <>
       <Helmet>
         <title>Cancellation Policy - OPH Community</title>
-        <meta name="description" content="Understand our cancellation terms, refund eligibility, event policy, and how OPH handles service or account terminations." />
+        <meta
+          name="description"
+          content="Understand our cancellation terms, refund eligibility, event policy, and how OPH handles service or account terminations."
+        />
       </Helmet>
 
       <div className="px-6 lg:px-10 xl:px-16 pt-32 pb-10 bg-black text-white min-h-screen">
-        <div className="max-w-5xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6 text-[#5DC9DE]">Cancellation Policy</h1>
+        <div className="max-w-5xl mx-auto space-y-6">
+          <h1 className="text-4xl font-bold mb-6 text-[#5DC9DE]">
+            Cancellation Policy
+          </h1>
 
-          {/* Section 1 */}
-          <Section title="1. Introduction">
-            <ul className="list-disc ml-6">
-              <li>This Cancellation Policy governs the terms under which users may request cancellations, as well as the circumstances under which the Company may terminate services. By using our services, users agree to abide by the terms set forth herein. [Refer to: Indian Contract Act, 1872].</li>
+          <p>
+            This Cancellation Policy applies to your OPH Community membership
+            and Platform account (collectively, the "Platform").
+          </p>
+
+          <p>
+            This Policy sets out the terms and conditions applicable to the
+            cancellation of your membership or Platform account, including the
+            treatment of your profile, songs, and income following cancellation.
+          </p>
+
+          <p>
+            Cancellations will be processed in accordance with this Policy and
+            the applicable provisions of the Consumer Protection Act, 2019
+            (India) and other applicable laws.
+          </p>
+
+          <Section title="1. Scope of the Policy">
+            <p>
+              This policy applies to all services offered, booked, or purchased
+              through our platform, website, mobile application, or physical
+              offices. By engaging our services, you agree to be bound by the
+              terms outlined herein.
+            </p>
+          </Section>
+
+          <Section title="2. Cancellation by the Artist">
+            <p>
+              <strong>2.1</strong> An Artist may cancel their Membership at any
+              time, without needing to provide a reason, by submitting a
+              cancellation request through their personal portal or by writing
+              to us at{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] hover:underline"
+              >
+                connect@ophcommunity.org
+              </a>
+              .
+            </p>
+
+            <p>
+              <strong>2.2</strong> Cancellation of Membership is separate from a
+              refund of any Fee paid. Whether a Fee is refundable is governed
+              exclusively by our Refund Policy, and cancelling a Membership does
+              not, by itself, entitle an Artist to a refund.
+            </p>
+          </Section>
+
+          <Section title="3. Effect of Cancellation on Profile & Content">
+            <p>
+              <strong>3.1</strong> Upon cancellation, the Artist's profile and
+              EPK will be taken down from the Platform.
+            </p>
+
+            <p>
+              <strong>3.2</strong> Songs that have already been released through
+              the Platform will remain live on the streaming and video platforms
+              (e.g., audio streaming services, YouTube) on which they were
+              distributed, since the Artist's ownership of their work is
+              unaffected by cancellation.
+            </p>
+
+            <p>
+              <strong>3.3</strong> Upon cancellation, the Artist shall not have
+              the right to request removal or takedown of already-released songs
+              from any streaming or video platform (including YouTube) on which
+              such songs were distributed through the Platform, since the
+              Company has also made an investment — including but not limited to
+              marketing, promotion, and distribution support — toward the
+              release of such songs.
+            </p>
+
+            <p>
+              <strong>3.4</strong> Following the cancellation date, revenue
+              generated from such already-released songs shall be split 50% to
+              the Artist and 50% to OPH Community, in recognition of the
+              Company's continued distribution and promotional investment in
+              these songs. This differs from the pre-cancellation arrangement,
+              under which the Artist receives 100% of song revenue.
+            </p>
+          </Section>
+
+          <Section title="4. Cancellation by the Customer">
+            <p>
+              Customers may request a cancellation of their service booking
+              subject to the following timelines and fees:
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2">
+              <li>
+                <strong>Standard Cancellation:</strong> Requests made 72 hours
+                or more before the scheduled service start time will receive a
+                100% refund (minus any payment gateway processing fees).
+              </li>
+
+              <li>
+                <strong>Short-Notice Cancellation:</strong> Requests made
+                between 24 and 72 hours before the scheduled service start time
+                will incur a 50% cancellation fee.
+              </li>
+
+              <li>
+                <strong>Late Cancellation:</strong> Requests made less than 24
+                hours before the scheduled service start time are
+                non-refundable.
+              </li>
+
+              <li>
+                <strong>No-Show Policy:</strong> If a customer is absent at the
+                scheduled time of service without prior notice, no refund will
+                be issued.
+              </li>
             </ul>
           </Section>
 
-          {/* Section 2 */}
-          <Section title="2. Cancellation Requests">
-            <ul className="list-disc ml-6">
-              <li>Users may submit a formal request for cancellation of services in accordance with the terms and conditions stipulated in their respective agreements.</li>
-              <li>Cancellation requests submitted after the full setup, performance, or delivery of the service shall not be eligible for any refund. No exceptions shall be made once the service has been rendered in whole or in substantial part.</li>
+          <Section title="5. Effect of Cancellation on Income & Withdrawals">
+            <p>
+              <strong>5.1</strong> An Artist will continue to receive any income
+              earned up to and including the date of cancellation of their
+              Membership, in full.
+            </p>
+
+            <p>
+              <strong>5.2</strong> Following the cancellation date, the Artist
+              shall continue to receive 50% of any revenue generated from
+              previously released songs, in accordance with Section 3.4. No
+              other income or payout will be made to the Artist after the
+              cancellation date except as expressly provided in this Policy.
+            </p>
+
+            <p>
+              <strong>5.3</strong> Artists are encouraged to withdraw any
+              available balance in their portal before submitting a cancellation
+              request.
+            </p>
+          </Section>
+
+          <Section title="6. Force Majeure (Unforeseen Events)">
+            <p>
+              Neither party shall be held liable for failure or delay to perform
+              obligations caused by acts of God, government regulations, natural
+              disasters, strikes, or other events beyond reasonable control. In
+              such cases:
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2">
+              <li>A rescheduling option will be prioritized.</li>
+              <li>
+                If rescheduling is impossible, a refund of unearned fees will be
+                evaluated on a case-by-case basis.
+              </li>
             </ul>
           </Section>
 
-          {/* Section 3 */}
-          <Section title="3. Advance Payment Cancellation">
-            <ul className="list-disc ml-6">
-              <li>If a user cancels a service before its commencement, a partial refund may be granted at the sole discretion of the Company, subject to applicable terms and conditions.</li>
-              <li>No refunds shall be issued for cancellations occurring after the initiation of the service.</li>
-            </ul>
+          <Section title="7. Cancellation by the Company">
+            <p>
+              <strong>7.1</strong> The Company will not cancel an Artist's
+              Membership solely on account of inactivity.
+            </p>
+
+            <p>
+              <strong>7.2</strong> The Company reserves the right to cancel an
+              Artist's Membership at any time, with or without notice, where the
+              Artist is found to have engaged in fraud, wrongdoing, or any
+              breach of the Terms & Conditions. This is in addition to, and
+              consistent with, the suspension/termination rights described in
+              our Terms & Conditions.
+            </p>
           </Section>
 
-          {/* Section 4 */}
-          <Section title="4. Hybrid & New Agreement Cancellations">
-            <ul className="list-disc ml-6">
-              <li>Users who have entered into hybrid or newly executed agreements shall be subject to the cancellation provisions explicitly outlined in their respective contractual agreements.</li>
-            </ul>
+          <Section title="8. Re-Registration">
+            <p>
+              An Artist who has cancelled their Membership may register on the
+              Platform again at any time in the future by completing the full
+              sign-up process afresh — including submission of ID verification
+              and payment of the applicable Membership Fee then in effect — as
+              an entirely new registration. No cooling-off or waiting period
+              applies before re-registration.
+            </p>
           </Section>
 
-          {/* Section 5 */}
-          <Section title="5. Cancellation by the Company">
-            <ul className="list-disc ml-6">
-              <li>The Company reserves the exclusive right to terminate or cancel services, with immediate effect, in instances where a user is found to be in breach of the Terms and Conditions or any other applicable policies. [Refer to: Indian Contract Act, 1872].</li>
-            </ul>
-          </Section>
+          <Section title="9. Contact Us">
+            <p>
+              For any cancellation-related query, please contact our Grievance
+              Officer:
+            </p>
 
-          {/* Section 6 */}
-          <Section title="6. Effect of Cancellation">
-            <ul className="list-disc ml-6">
-              <li>All payments made prior to cancellation shall be deemed non-refundable, and the user shall not be entitled to any reimbursement or restitution.</li>
-            </ul>
-          </Section>
+            <p>
+              <strong>Email:</strong>{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] hover:underline"
+              >
+                connect@ophcommunity.org
+              </a>
+            </p>
 
-          {/* Section 7 */}
-          <Section title="7. Event Cancellations">
-            <ul className="list-disc ml-6">
-              <li>If artists are unable to participate in an event, fees will not be refunded. OPH reserves the right to cancel or reschedule events and will notify users promptly.</li>
-            </ul>
-          </Section>
-
-          {/* Section 8 */}
-          <Section title="8. Account Deactivation">
-            <ul className="list-disc ml-6">
-              <li>Artists can request account deactivation via the Artist Portal or contact form. All associated data (e.g., songs, profiles) will be archived, but non-refundable fees remain forfeited.</li>
-            </ul>
-          </Section>
-
-          {/* Section 9 */}
-          <Section title="9. Termination by OPH">
-            <ul className="list-disc ml-6">
-              <li>OPH may terminate accounts for violations of terms (e.g., fraud, policy breaches) without refund. Artists will receive prior notice unless immediate action is required for legal or security reasons. [Refer to: IT Act, 2000 and Indian Contract Act, 1872].</li>
-            </ul>
+            <p>
+              <strong>Address:</strong> Mumbai, Maharashtra, India
+            </p>
           </Section>
         </div>
       </div>

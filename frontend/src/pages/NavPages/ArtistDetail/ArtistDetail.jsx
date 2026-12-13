@@ -19,6 +19,7 @@ import { resolveProfessionLabel } from "../../../utils/professionDisplay";
 import { navigateToArtistDetail } from "../../../utils/artistHash";
 import { resolveSongAudioUrl, songKey } from "../../../utils/songAudioUrl";
 import { normalizeExternalHref, socialHref } from "../../../utils/socialLinks";
+import SEO from "../../../components/SEO/SEO";
 
 const ArtistDetail = () => {
   const [artist, setArtist] = useState({});
@@ -347,8 +348,30 @@ const ArtistDetail = () => {
     fetchProfessions();
   }, []);
 
+  const artistDisplayName = artist?.stage_name || artist?.name || "Artist Profile";
+  const artistCanonical = artistParam
+    ? `https://ophcommunity.com/collaboration-artist-detail?artist=${encodeURIComponent(artistParam)}`
+    : id
+      ? `https://ophcommunity.com/collaboration-artist-detail?id=${encodeURIComponent(id)}`
+      : "https://ophcommunity.com/find-your-collaborator";
+
   return (
     <>
+      <SEO
+        title={`${artistDisplayName} | OPH Community`}
+        description={
+          artist?.bio ||
+          `View ${artistDisplayName}'s EPK, music releases, and collaboration profile on OPH Community.`
+        }
+        robots={error ? "noindex, follow" : "index, follow"}
+        canonical={artistCanonical}
+        ogType="profile"
+        ogImage={
+          artist?.personal_photo ||
+          (Array.isArray(artist?.photos) && artist.photos[0]) ||
+          "https://ophcommunity.com/og/discover-find-artists-by-skill-location.jpg"
+        }
+      />
       {isLoading && (
         <div className="text-center h-[90vh] w-full  py-32">
           <div className="animate-spin rounded-full w-12 h-12  border-b-2 border-[#5DC9DE] mx-auto"></div>

@@ -404,16 +404,24 @@ export default function HeroSection({ professions = [] }) {
               <div key={event.id ?? idx} className="mt-0 pt-0">
                 {/* Mobile Layout - Strictly matching Figma specs */}
                 <div
-                  className="md:hidden relative w-full bg-black min-h-[77vh]"
+                  className="md:hidden relative w-full min-h-screen bg-black text-white overflow-hidden"
                   onClick={() => {
                     if (!isDragging) navigate(`/events/${event.id}`);
                   }}
                 >
                   {/* Image Section - Height: 296px */}
-                  <img
-                    src={event.thumbnail_url}
-                    alt={event.name}
-                    className="w-full h-[296px] object-cover block"
+                  <div
+                    className="absolute inset-0 h-screen"
+                    style={{
+                      background: `linear-gradient(to bottom,
+        rgba(0, 0, 0, 0.2) 0%,
+        rgba(0, 0, 0, 0.5) 60%,
+        rgba(0, 0, 0, 0.95) 100%),
+        url(${event.thumbnail_url})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center center",
+                      backgroundRepeat: "no-repeat",
+                    }}
                   />
 
                   {/* Content Layout Overlay / Container matching Figma Specs: 
@@ -457,11 +465,10 @@ export default function HeroSection({ professions = [] }) {
 
                     {/* Book Button */}
                     <div
-                      className={`w-full py-3 rounded-full text-sm font-extrabold tracking-wide text-center transition-all duration-300 ${
-                        isRegistrationOpenByDateTime(event)
+                      className={`w-full py-3 rounded-full text-sm font-extrabold tracking-wide text-center transition-all duration-300 ${isRegistrationOpenByDateTime(event)
                           ? "bg-[#5DC9DE] text-black cursor-pointer hover:bg-[#4cb5c8] active:scale-[0.98] shadow-lg"
                           : "bg-gray-600 text-white cursor-not-allowed opacity-60"
-                      }`}
+                        }`}
                       onClick={() => handleBookSpot(event, event.id)}
                       title={
                         isRegistrationNotStartedYetByDateTime(event)
@@ -544,11 +551,10 @@ export default function HeroSection({ professions = [] }) {
                           </span>
                         </div>
                         <div
-                          className={`mt-4 px-6 py-2 rounded-3xl text-black text-lg font-semibold ${
-                            isRegistrationOpenByDateTime(event)
+                          className={`mt-4 px-6 py-2 rounded-3xl text-black text-lg font-semibold ${isRegistrationOpenByDateTime(event)
                               ? "bg-[#5DC9DE] cursor-pointer hover:bg-[#4db8cc]"
                               : "bg-gray-500 cursor-not-allowed opacity-70"
-                          }`}
+                            }`}
                           onClick={(e) => {
                             e.stopPropagation();
                             handleBookSpot(event, event.id);

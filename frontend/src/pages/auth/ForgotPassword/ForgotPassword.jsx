@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from 'react-hot-toast';
 import axiosApi from "../../../conf/axios";
+import SEO from "../../../components/SEO/SEO";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
@@ -39,6 +40,11 @@ const ForgotPassword = () => {
               before:opacity-75
               before:z-5"
     >
+      <SEO
+        title="Reset Your Password | OPH Community"
+        description="Forgot your password? Enter your email to reset your OPH Community password and get back into your account."
+        robots="noindex, follow"
+      />
       <div className="w-full max-w-2xl p-8 rounded-lg relative z-10">
         <h1 className="text-cyan-400 text-xl font-extrabold mb-4 drop-shadow-[0_0_15px_rgba(34,211,238,1)] text-center">
           HAPPENS TO EVERYONE

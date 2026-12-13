@@ -18,6 +18,7 @@ import { navigateToArtistDetail } from "../../../../utils/artistHash";
 const MusicPlayerProfile2 = ({
   spotlightArtistLimit = null,
   onSpotlightOphOrder,
+  onDataLoaded,
 }) => {
   const navigate = useNavigate();
   const sliderRef = useRef(null);
@@ -45,12 +46,14 @@ const MusicPlayerProfile2 = ({
           console.log("TEST" + JSON.stringify(response.data.data));
           const hasAny = Object.keys(response.data.data || {}).length > 0;
           setLoadState(hasAny ? "ready" : "empty");
+          onDataLoaded?.(response.data.data.length > 0);
         } else {
           setLoadState("empty");
         }
       } catch (err) {
         console.error(err.message);
         setLoadState("error");
+        onDataLoaded?.(false);
       }
     }
 
@@ -356,7 +359,7 @@ const MusicPlayerProfile2 = ({
       <div className="mx-auto">
         <div className="flex flex-col">
           <h2 className="text-4xl font-bold text-left mb-2">
-            <span className="text-[#5DC9DE]">Meet the Artists </span>
+            <span className="lg:text-[#5DC9DE]">Meet the Artists </span>
             Making Their Mark
           </h2>
           <p className="text-gray-400 text-left mb-[12px]">

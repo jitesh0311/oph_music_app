@@ -159,7 +159,8 @@ const EPKManagement = () => {
           setLoading(false);
           navigate("/dashboard/pending", {
             state: {
-              heading: "Your Profile Details Is Successfully Submitted for Review!",
+              heading:
+                "Your Profile Details Is Successfully Submitted for Review!",
               btnText: "Back to Home",
               redirectTo: "/dashboard",
             },
@@ -452,14 +453,15 @@ const EPKManagement = () => {
             </div>
 
             <p className="text-white font-medium text-[14px] md:text-[20px] mt-[20px] md:mt-[35px]">
-              ADD SONG TO YOUR PROFILE (Adding Process of Song is Separate from Profile Details)
+              ADD SONG TO YOUR PROFILE (Adding Process of Song is Separate from
+              Profile Details)
             </p>
             <Link
               to="/dashboard/add-new-song"
               className="bg-[#6F4FA0] text-white text-center px-[36px] py-[17px] rounded-[42px] mt-[15px] md:mt-[30px] w-full md:max-w-[300px] 
 hover:bg-[#5A3F85] "
             >
-             Upload Song Details
+              Upload Song Details
             </Link>
           </div>
         </div>
@@ -477,12 +479,17 @@ hover:bg-[#5A3F85] "
               }))
             }
           />
-          <label
-            className="ml-[33px] text-[20px] font-semibold text-white"
-            for="terms"
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/dashboard/terms-and-conditions");
+            }}
+            className="ml-[33px] text-[20px] font-semibold text-white hover:text-primary transition-colors duration-200 underline"
+            htmlFor="terms"
           >
-            I Have Read and Agree to the Terms & Conditions{" "}
-          </label>
+            I Have Read and Agree to the Terms & Conditions
+          </button>
         </div>
         <button className="w-full md:w-[374px] mx-auto bg-cyan-400 text-gray-900 rounded-full py-3 font-semibold hover:bg-cyan-300 transition-colors mb-[20px]">
           Submit Profile Details
@@ -512,7 +519,7 @@ hover:bg-[#5A3F85] "
                   </div>
                   <div>
                     <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-1">
-                      YOUR REQUESTS 
+                      YOUR REQUESTS
                     </p>
                     <p className="text-white font-bold text-base uppercase">
                       {stat.field} Update

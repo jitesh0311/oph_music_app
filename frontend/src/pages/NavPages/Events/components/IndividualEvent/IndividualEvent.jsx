@@ -3,12 +3,15 @@ import { createPortal } from "react-dom";
 import { useParams, useNavigate } from "react-router-dom";
 import axiosApi from "../../../../../conf/axios";
 import { Bounce, toast, ToastContainer } from "react-toastify";
+import SEO from "../../../../../components/SEO/SEO";
 import {
   isRegistrationOpenByDateTime,
   isRegistrationNotStartedYetByDateTime,
   formatRegistrationStartDate,
   formatRegistrationEndDate,
 } from "../../../../../utils/date";
+
+import FilterSelect from "../../../../../components/FilterSelect/FilterSelect";
 
 // Accept either Instagram username or full profile URL (same as HeroSection RegistrationModal)
 const instagramUsernameRegex = /^[a-zA-Z0-9](?:[a-zA-Z0-9._]{0,29})$/;
@@ -180,7 +183,17 @@ function EventRegistrationModal({
             />
           </div>
           <div className="relative w-full">
-            <select
+            <FilterSelect
+              value={formData.profession_id || ""}
+              placeholder="Select profession"
+              ariaLabel="Profession"
+              options={professions.map((profession) => ({
+                value: profession.id,
+                label: profession.name
+              }))}
+              onChange={(value) => setFormData((prev) => ({ ...prev, profession_id: professions.find((p) => p.id === value)?.name || "" }))}
+            />
+            {/* <select
               name="profession_id"
               required
               className="w-full px-3 py-2 text-sm border border-gray-600 rounded-md bg-[#2d3748] text-white appearance-none pr-8"
@@ -193,7 +206,7 @@ function EventRegistrationModal({
                   {profession.name}
                 </option>
               ))}
-            </select>
+            </select> */}
             <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
               <svg
                 className="w-4 h-4 text-gray-400"
@@ -390,6 +403,23 @@ const IndividualEvent = () => {
 
   return (
     <>
+      <SEO
+        title={
+          singleEvent?.name
+            ? `${singleEvent.name} | OPH Community Events`
+            : "Online Music Competitions for Artists | OPH Community"
+        }
+        description={
+          singleEvent?.short_desc ||
+          "Join OPH Community's online events and competitions, save on travel, and get 50% off every event as a member."
+        }
+        robots="index, follow"
+        canonical={`https://ophcommunity.com/events/${id}`}
+        ogImage={
+          singleEvent?.thumbnail_url ||
+          "https://ophcommunity.com/og/oph-community-online-music-events-50-percent-off.jpg"
+        }
+      />
       {loading && (
         <div className="text-center h-[90vh] w-full py-32">
           <div className="animate-spin rounded-full w-12 h-12 border-b-2 border-[#5DC9DE] mx-auto"></div>
@@ -402,21 +432,23 @@ const IndividualEvent = () => {
       {!loading && singleEvent && (
         <div className="relative px-4 md:px-10 xl:px-16 text-white h-auto min-h-screen overflow-hidden bg-black">
           {/* Background Image Container with Soft Translucent Gradient Overlay */}
+          {/* Background Image Container */}
           <div
-            className="absolute inset-0 max-md:h-[80vh] md:h-[70vh]"
+            className="absolute inset-0 h-screen"
             style={{
               background: `linear-gradient(to bottom, 
-                rgba(0, 0, 0, 0.2) 0%, 
-                rgba(0, 0, 0, 0.5) 60%, 
-                rgba(0, 0, 0, 0.85) 100%), 
-                url(${singleEvent.thumbnail_url})`,
+      rgba(0, 0, 0, 0.2) 0%, 
+      rgba(0, 0, 0, 0.5) 60%, 
+      rgba(0, 0, 0, 0.85) 100%), 
+      url(${singleEvent.thumbnail_url})`,
               backgroundSize: "cover",
-              backgroundPosition: "top center",
+              backgroundPosition: "center center",
+              backgroundRepeat: "no-repeat",
             }}
           />
 
           {/* Solid Black Bottom Wrapper */}
-          <div className="absolute inset-0 bg-black" style={{ top: "80vh" }} />
+          {/* <div className="absolute inset-0 bg-black" style={{ top: "80vh" }} /> */}
 
           {/* Main Content */}
           <div className="relative z-10 container mx-auto my-10 pt-[200px] sm:pt-[400px]">
@@ -510,7 +542,7 @@ const IndividualEvent = () => {
               <div className="text-gray-300">
                 Participated Users:{" "}
                 <span className="text-[#5DC9DE]">
-                {singleEvent.total_bookings}
+                  {singleEvent.total_bookings}
                 </span>
               </div>
               <div className="text-emerald-400">
@@ -542,6 +574,7 @@ const IndividualEvent = () => {
               )}
             </div>
           </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-black/95" />
 
           {/* Modal and Toast */}
           <ToastContainer className="z-[100000]" />

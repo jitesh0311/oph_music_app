@@ -66,7 +66,7 @@ const FilterSelect = ({
   };
 
   return (
-    <div ref={btnRef} className="relative w-full">
+    <div ref={btnRef} className="relative w-full !mb-[16px]">
       <button
         type="button"
         aria-label={ariaLabel}
@@ -76,9 +76,8 @@ const FilterSelect = ({
         <span className="truncate text-left">{value || placeholder}</span>
 
         <ChevronDown
-          className={`w-4 h-4 shrink-0 transition-transform ${
-            open ? "rotate-180" : ""
-          }`}
+          className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""
+            }`}
         />
       </button>
 
@@ -106,9 +105,8 @@ const FilterSelect = ({
               return (
                 <li
                   key={option.value}
-                  className={`px-4 py-3 cursor-pointer hover:bg-white/10 truncate ${
-                    value === option.label ? "bg-white/10" : ""
-                  }`}
+                  className={`px-4 py-3 cursor-pointer hover:bg-white/10 truncate ${value === option.label ? "bg-white/10" : ""
+                    }`}
                   onClick={() => {
                     onChange(option.value);
                     setOpen(false);

@@ -3,11 +3,12 @@ import HeroSection from "./components/HeroSection";
 import { useNavigate } from "react-router-dom";
 import Select from "react-select";
 import axiosApi from "../../../conf/axios";
-import { Helmet } from "react-helmet";
+import SEO from "../../../components/SEO/SEO";
 import {
   navigateToArtistDetail,
   resolveLeaderboardOphId,
 } from "../../../utils/artistHash";
+import ComingSoon from "../../../components/ComingSoon/ComingSoon";
 
 /** Public leaderboard shows only the most recent N months (latest first). */
 const LEADERBOARD_MAX_MONTHS = 3;
@@ -27,6 +28,8 @@ const MONTH_INDEX = {
   November: 10,
   December: 11,
 };
+
+// null = loading, true = has data, false = empty
 
 /**
  * S3 payload: `{ [year]: { January: [...], ... } }`.
@@ -130,12 +133,13 @@ function Leaderboard() {
     const fetchArtist = async () => {
       try {
         const response = await axiosApi.get("/leaderboard/history");
+
         if (response.data?.success) {
+          const data = response.data.data;
+
           setArtistData(
-            response.data.data &&
-              typeof response.data.data === "object" &&
-              !Array.isArray(response.data.data)
-              ? response.data.data
+            data && typeof data === "object" && !Array.isArray(data)
+              ? data
               : {},
           );
         } else {
@@ -148,6 +152,7 @@ function Leaderboard() {
         setLoading(false);
       }
     };
+
     fetchArtist();
   }, []);
 
@@ -287,17 +292,52 @@ function Leaderboard() {
     }),
   };
 
+  const leaderboardSchema = useMemo(() => {
+    const topArtists = (leaderboardMonthEntries[0]?.artists || []).slice(0, 10);
+    return {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id":
+        "https://ophcommunity.com/leaderboard/top-music-networking-platform-for-creators#ranking",
+      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListElement: topArtists
+        .map((artist, idx) => {
+          const name = artist?.stageName || artist?.stage_name || artist?.name;
+          const ophId = resolveLeaderboardOphId(artist);
+          if (!name) return null;
+          const artistUrl = artist?.hash
+            ? `https://ophcommunity.com/collaboration-artist-detail?artist=${encodeURIComponent(artist.hash)}`
+            : ophId
+              ? `https://ophcommunity.com/collaboration-artist-detail?id=${encodeURIComponent(ophId)}`
+              : "https://ophcommunity.com/leaderboard/top-music-networking-platform-for-creators";
+          return {
+            "@type": "ListItem",
+            position: idx + 1,
+            item: {
+              "@type": "Person",
+              name,
+              url: artistUrl,
+            },
+          };
+        })
+        .filter(Boolean),
+    };
+  }, [leaderboardMonthEntries]);
+
+  if (leaderboardMonthEntries.length === 0) {
+    return <ComingSoon />;
+  }
+
   return (
     <>
-      <Helmet>
-        <title>
-          Top Independent Artist Platform | OPH Community Leaderboard
-        </title>
-        <meta
-          name="description"
-          content="Find top-ranked independent artists epk on India’s top music networking platform for creators. Use filters by location and profession to connect and collaborate."
-        />
-      </Helmet>
+      <SEO
+        title="Indie Artists in India: Leaderboard | OPH Community"
+        description="See independent artists rising through their work over the last 3 months. Ranked on real activity, not connections. Connect with them directly."
+        robots="index, follow"
+        canonical="https://ophcommunity.com/leaderboard/top-music-networking-platform-for-creators"
+        ogImage="https://ophcommunity.com/og/leaderboard-independent-artists-ranking.jpg"
+        jsonLd={leaderboardSchema}
+      />
       {loading && (
         <div className="text-center h-[90vh] w-full py-32">
           <div className="animate-spin rounded-full w-12 h-12 border-b-2 border-[#5DC9DE] mx-auto"></div>
@@ -315,14 +355,14 @@ function Leaderboard() {
           <div className="lg:px-10 px-6 xl:px-16">
             <div className="container w-full mb-8 h-[1px] mx-auto bg-gray-400 opacity-30 relative"></div>
           </div>
-          {leaderboardMonthEntries.length === 0 && (
+          {/* {leaderboardMonthEntries.length === 0 && (
             <div className="px-6 lg:px-10 xl:px-16 pb-24 text-center">
               <p className="text-gray-400 text-lg max-w-xl mx-auto">
                 Leaderboard rankings are not available yet. When monthly KPI
                 data is published, top artists will appear here.
               </p>
             </div>
-          )}
+          )} */}
           {/* ================= DESKTOP VIEW ================= */}
           {leaderboardMonthEntries.map(([title, artists]) => {
             const topArtists = getTopArtistsForMonth(artists);
@@ -402,7 +442,7 @@ function Leaderboard() {
                           }}
                           className="px-4 py-1 text-sm text-[#5DC9DE] border border-[#5DC9DE] rounded-full hover:bg-cyan-400 hover:text-black transition-colors"
                         >
-                         View Profile
+                          View Profile
                         </button>
                       </div>
                     </div>

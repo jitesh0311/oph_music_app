@@ -113,15 +113,17 @@ const HeroSection = ({
     <div className="relative sm:min-h-[70vh] min-h-[40vh] w-full max-w-full overflow-x-hidden flex flex-col items-center justify-center text-white pt-[100px] sm:pt-[140px]">
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60 z-10" />
       <div
-        className="absolute inset-0 bg-[url('/assets/images/artists/artistHeroBg.png')] bg-cover bg-center"
+        className="absolute inset-0 bg-[url('/assets/images/discover-find-artists-by-skill-location.webp')] bg-cover bg-center"
         style={{ backgroundBlendMode: "overlay" }}
         aria-label="Artists EPK"
       />
 
       {/* Fix: Added max-w-full to prevent horizontal layout overflow */}
       <div className="relative z-20 max-w-5xl w-full max-w-full text-center space-y-6 px-4">
+
+        
         <h1 className="text-4xl sm:text-5xl font-bold">
-         <span className="text-[#5DC9DE]"> FIND THE TALENT </span> YOU NEED
+         <span className="lg:text-[#5DC9DE]"> FIND THE TALENT </span> YOU NEED
         </h1>
         <p className="text-gray-300 sm:text-base lg:text-lg">
           Browse. Discover. Start a conversation. Verified singers, rappers,

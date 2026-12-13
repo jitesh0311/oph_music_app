@@ -65,6 +65,7 @@ const navleaderboard = require("./routes/leaderboard")
 const artistHash = require("./routes/artist_hash");
 const uploadVideo = require("./routes/upload_video");
 const presignedUpload = require("./routes/presigned_upload");
+const sitemapRoute = require("./routes/sitemap");
 
 
 //Admin route assignment
@@ -296,6 +297,7 @@ app.use("/", navleaderboard);
 app.use("/", artistHash);
 app.use("/", presignedUpload);
 app.use("/", uploadVideo);
+app.use("/", sitemapRoute);
 
 //Admin Routes
 

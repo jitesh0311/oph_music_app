@@ -20,7 +20,7 @@ const BookSpot = () => {
       {/* Content Overlay */}
       <div className="relative z-20 text-center px-4 container mx-auto">
         <h1 className="text-3xl lg:text-5xl md:text-6xl font-bold mb-4">
-          <span className="text-[#5DC9DE] block mb-2">
+          <span className="lg:text-[#5DC9DE] block mb-2">
             INDIA'S REAL MUSIC COMMUNITY
           </span>
           <span className="block">ARTISTS-FIRST MUSIC PLATFORM</span>

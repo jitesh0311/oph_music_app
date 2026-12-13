@@ -10,7 +10,7 @@ import { buildResourcePath } from "../../../../../utils/resourceSlug";
 import toast from "react-hot-toast";
 import PortraitVideoModal from "../PortraitVideoModal";
 
-function ReelsSlider({ searchText, title }) {
+function ReelsSlider({ searchText, title, onDataLoaded }) {
   const [isDragging, setIsDragging] = useState(false);
   const [allReels, setAllReels] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,17 +24,22 @@ function ReelsSlider({ searchText, title }) {
     const fetchReels = async () => {
       try {
         const response = await axiosApi.get("/allReels");
+
         const sortedData = (response.data.data || []).sort(
           (a, b) => b.views - a.views,
         );
+
         setAllReels(sortedData);
+        onDataLoaded?.(sortedData.length > 0);
       } catch (err) {
         console.error("Error fetching reels:", err);
-        toast.error("Failed to load reels.");
+        // toast.error("Failed to load reels.");
+        onDataLoaded?.(false);
       } finally {
         setIsLoading(false);
       }
     };
+
     fetchReels();
   }, []);
 

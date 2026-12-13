@@ -820,10 +820,10 @@ const DocumentationDetailsForm = () => {
                 className="w-4 h-4 rounded border-gray-600 text-cyan-400 focus:ring-cyan-400"
                 required
               />
-              <label htmlFor="agreement" className="text-sm text-gray-400">
+              <button onClick={() => navigate("/terms-and-conditions")} htmlFor="agreement" className="text-sm text-gray-400 hover:text-primary transition-colors duration-200 underline">
                 I agree to all the Terms & Conditions{" "}
                 <span className="text-red-500">*</span>
-              </label>
+              </button>
             </div>
 
             {/* Submit Button */}

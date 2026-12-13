@@ -13,138 +13,929 @@ const PrivacyPolicy = () => {
     <>
       <Helmet>
         <title>Privacy Policy - OPH Community</title>
-        <meta name="description" content="Read how OPH Community collects, uses, and protects your data under IT Act, Aadhaar Act, and GDPR guidelines." />
+        <meta
+          name="description"
+          content="Read how OPH Community collects, uses, and protects your data under IT Act, Aadhaar Act, and GDPR guidelines."
+        />
       </Helmet>
 
       <div className="px-6 lg:px-10 xl:px-16 pt-32 pb-10 bg-black text-white min-h-screen">
+        <div className="max-w-5xl mx-auto space-y-8">
+          <h1 className="text-4xl font-bold mb-6 text-[#5DC9DE]">
+            Privacy Policy
+          </h1>
 
-        <div className="max-w-5xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6 text-[#5DC9DE]">Privacy Policy</h1>
+          <p>
+            This Privacy Policy should be read together with our Terms &
+            Conditions, which govern your access to and use of the Service.
+            Unless otherwise defined in this Privacy Policy, the terms used
+            herein have the same meanings as those defined in our Terms &
+            Conditions. Together, these documents constitute the agreement
+            between you and OPH Community governing your use of the Service.
+          </p>
 
-          <Section title="1. Introduction">
-            <p>This Privacy Policy ("Policy") governs the manner in which we collect, use, store, and disclose personal information in connection with the use of our services. By accessing or using our platform, you acknowledge that you have read, understood, and agree to be bound by the terms of this Policy. If you do not agree with any part of this Policy, you must refrain from using our services.</p>
-            <p className="mt-2">Scope: This Policy applies to the website, artist portal, and offline interactions (e.g., event winner data collection). [Refer to: Information Technology Act, 2000 (IT Act) and Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011].</p>
-          </Section>
+          <p>
+            By accessing or using the Service, you acknowledge that you have
+            read and understood this Privacy Policy and agree to the collection,
+            use, storage, protection, and disclosure of your personal data and
+            other information as described herein, subject to applicable law.
+          </p>
 
-          <Section title="2. Data Collection & Usage">
-            <p><strong>Directly Provided Data:</strong></p>
-            <ul className="list-disc ml-6 my-2">
-              <li>Website: Contact form (name, email, phone, Instagram handle), event registration details, media player interactions.</li>
-              <li>Artist Portal: Personal/professional details (name, Aadhar card, bio, bank details, signature), song metadata, payment info.</li>
-              <li>Offline: Addresses and bank details for event winners.</li>
-            </ul>
-            <p><strong>Automatically Collected Data:</strong></p>
-            <ul className="list-disc ml-6 my-2">
-              <li>Usage metrics (e.g., song plays, engagement for rankings), cookies, IP addresses, device info.</li>
-              <li>Communications data, including emails, inquiries, and feedback.</li>
-            </ul>
-            <p><strong>Purpose of Data Collection:</strong></p>
-            <ul className="list-disc ml-6 my-2">
-              <li>Deliver and enhance services, facilitate transactions, and provide essential communications.</li>
-              <li>Communication: Responding to inquiries, updates about events/platform changes.</li>
-              <li>Analytics: Generating leaderboards, improving platform features.</li>
-              <li>Legal Compliance: Fraud prevention, regulatory obligations.</li>
-            </ul>
-            <p>We do not sell, lease, or share personal data with third parties, except as required by law. [Refer to: IT Act, 2000 and Aadhaar Act, 2016].</p>
-          </Section>
+          <p>
+            This Privacy Policy explains how OPH Community collects, uses,
+            stores, protects, and discloses personal data and other information
+            in connection with your use of the OPH Community website and Artist
+            Portal (collectively, the "Platform"). This Privacy Policy is issued
+            with reference to the Digital Personal Data Protection Act, 2023,
+            the Digital Personal Data Protection Rules, 2025, the Information
+            Technology Act, 2000, and the Information Technology (Reasonable
+            Security Practices and Procedures and Sensitive Personal Data or
+            Information) Rules, 2011, to the extent applicable to OPH Community.
+          </p>
 
-          <Section title="3. Use of Information">
-            <ul className="list-disc ml-6">
-              <li>To provide, maintain, and improve our services.</li>
-              <li>To facilitate and process payments and financial transactions.</li>
-              <li>To communicate service updates, marketing promotions, and other relevant information.</li>
-              <li>To comply with legal, regulatory, or contractual obligations. [Refer to: IT Act, 2000 and Payment and Settlement Systems Act, 2007].</li>
-            </ul>
-          </Section>
+          <p>
+            OPH Community ("OPH Community," "Company," "we," "us," or "our")
+            operates ophcommunity.com, ophcommunity.in, and ophcommunity.org
+            (collectively, the "Service").
+          </p>
 
-          <Section title="4. Data Protection">
-            <ul className="list-disc ml-6">
-              <li>We implement administrative, technical, and physical security measures, including encryption (SSL), access controls, and regular audits.</li>
-              <li>Sensitive Data Protection: Aadhar, bank details, and signatures (e.g., PCI DSS compliance for payments). [Refer to: Aadhaar Act, 2016 and IT Act, 2000].</li>
-              <li>Breach Notification: Commitment to inform users of breaches as required by law. [Refer to: IT Act, 2000].</li>
-              <li>Users are responsible for maintaining the confidentiality of their login credentials.</li>
-            </ul>
-          </Section>
+          <p>
+            OPH Community is based in Mumbai, Maharashtra, India, and acts as a
+            Data Fiduciary in relation to personal data processed by it, where
+            applicable under the DPDP Act and other applicable laws.
+          </p>
 
-          <Section title="5. Third-Party Sharing">
-            <ul className="list-disc ml-6">
-              <li>We do not sell, trade, or rent personal data.</li>
-              <li>Personal data may be shared with third-party service providers strictly for business functions, such as payment processing, fraud prevention, and compliance.</li>
-              <li>Service Providers: Payment processors, hosting services, analytics tools.</li>
-              <li>Public Profiles: Artist names, photos, locations, and social links displayed publicly.</li>
-              <li>Legal Requirements: Disclosures required by law or to protect rights. [Refer to: IT Act, 2000 and Indian Contract Act, 1872].</li>
-              <li>Event Partners: If third parties co-host events, data-sharing practices will be clarified.</li>
-            </ul>
-          </Section>
-
-          <Section title="6. Consent & Updates">
-            <ul className="list-disc ml-6">
-              <li>By accessing or using our services, you provide explicit consent to this Policy.</li>
-              <li>We reserve the right to modify or update this Policy. Any material changes shall be communicated to users.</li>
-              <li>Continued use of our services following modifications constitutes acceptance of the revised terms. [Refer to: IT Act, 2000].</li>
-            </ul>
-          </Section>
-
-          <Section title="7. Legal Basis for Processing (GDPR Compliance)">
-            <ul className="list-disc ml-6">
-              <li>Consent: For sensitive data (Aadhar, bank details) and cookies.</li>
-              <li>Contractual Necessity: To fulfill membership/event agreements.</li>
-              <li>Legitimate Interest: Platform analytics, security, and service improvements. [Refer to: IT Act, 2000 and GDPR (if applicable)].</li>
-            </ul>
-          </Section>
-
-          <Section title="8. User Rights">
-            <ul className="list-disc ml-6">
-              <li>Access/Correction: Artists can update profiles via the portal.</li>
-              <li>Deletion: Request account deletion (non-refundable fees remain).</li>
-              <li>Data Portability: Export data upon request.</li>
-              <li>Withdraw Consent: Opt out of non-essential processing (e.g., marketing emails). [Refer to: IT Act, 2000].</li>
-            </ul>
-          </Section>
-
-          <Section title="9. Cookies & Tracking">
-            <ul className="list-disc ml-6">
-              <li>Types Used: Session cookies (login), analytics (Google Analytics), media player tracking.</li>
-              <li>Management: Opt-out instructions via browser settings or a cookie banner. [Refer to: IT Act, 2000].</li>
-            </ul>
-          </Section>
-
-          <Section title="10. International Data Transfers">
-          <ul className="list-disc ml-6">
-              <li>If data is stored/processed outside users’ jurisdiction (e.g., AWS servers), safeguards such as GDPR Standard Contractual Clauses will apply. [Refer to: IT Act, 2000].</li>
-            </ul>
-            
-          </Section>
-
-          <Section title="11. Data Retention">
-          <ul className="list-disc ml-6">
-              <li>Retention Period: Bank details retained until account deletion + legal period.</li>
-              <li>Deletion Process: Inactive accounts are handled securely. [Refer to: IT Act, 2000].</li>
+          <Section title="1. Definitions">
+            <ul className="list-disc ml-6 space-y-2">
+              <li>
+                <strong>SERVICE:</strong> Means the
+                ophcommunity.com/ophcommunity.in/ophcommunity.org website
+                operated by OPH Community.
+              </li>
+              <li>
+                <strong>PERSONAL DATA:</strong> Means data about a living
+                individual who can be identified from those data (or from those
+                and other information either in our possession or likely to come
+                into our possession).
+              </li>
+              <li>
+                <strong>USAGE DATA:</strong> Is data collected automatically
+                either generated by the use of Service or from Service
+                infrastructure itself (for example, the duration of a page
+                visit).
+              </li>
+              <li>
+                <strong>COOKIES:</strong> Are small files stored on your device
+                (computer or mobile device).
+              </li>
+              <li>
+                <strong>DATA CONTROLLER:</strong> Means a natural or legal
+                person who (either alone or jointly or in common with other
+                persons) determines the purposes for which and the manner in
+                which any personal data are, or are to be, processed. For the
+                purpose of this Privacy Policy, we are a Data Controller of your
+                data.
+              </li>
+              <li>
+                <strong>DATA PROCESSORS (OR SERVICE PROVIDERS):</strong> Means
+                any natural or legal person who processes the data on behalf of
+                the Data Controller. We may use the services of various Service
+                Providers in order to process your data more effectively.
+              </li>
+              <li>
+                <strong>DATA SUBJECT:</strong> Is any living individual who is
+                the subject of Personal Data.
+              </li>
+              <li>
+                <strong>THE USER:</strong> Is the individual using our Service.
+                The User corresponds to the Data Subject, who is the subject of
+                Personal Data.
+              </li>
             </ul>
           </Section>
 
-          <Section title="12. Policy Updates">
-          <ul className="list-disc ml-6">
-              <li>Notification: Changes communicated via email/platform announcements.</li>
-              <li>Effective Date: Latest revision date will be displayed.</li>
+          <Section title="2. Personal Data We Collect">
+            <p className="font-semibold mb-2">2.1 Data you give us directly</p>
+
+            <ul className="list-disc ml-6 space-y-2">
+              <li>Name, email address, and phone number.</li>
+              <li>Address, Country, State, Province, ZIP/Postal code, City.</li>
+              <li>
+                Government-issued ID (for Artist identity verification/KYC).
+              </li>
+              <li>Signature (for verification/consent purposes).</li>
+              <li>
+                Bank account and/or UPI details (for fee payments and income
+                withdrawals).
+              </li>
+              <li>Social media handles/links.</li>
+              <li>
+                Profile information, biography, and artist category
+                (Independent/Specialist).
+              </li>
+              <li>Songs, videos, images, and other Content you upload.</li>
+              <li>
+                Any information you share with us via support tickets, chat, or
+                calls.
+              </li>
             </ul>
+
+            <p className="mt-4">
+              We may use your Personal Data to contact you with newsletters,
+              marketing or promotional materials and other information that may
+              be of interest to you. You may opt out of receiving any, or all,
+              of these communications from us by following the unsubscribe link.
+            </p>
+
+            <p className="font-semibold mt-4 mb-2">
+              2.2 Data collected automatically
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2">
+              <li>
+                Device information, browser type, IP address, and approximate
+                location.
+              </li>
+              <li>
+                Usage data — pages visited, time spent, clicks, and interaction
+                patterns.
+              </li>
+              <li>
+                Data collected via cookies and similar tracking technologies
+                (see Section 5 and our separate Cookie Policy).
+              </li>
+            </ul>
+
+            <p className="mt-4">
+              We may also collect information that your browser sends whenever
+              you visit our Service or when you access Service by or through any
+              device ("Usage Data").
+            </p>
+
+            <p className="mt-2">
+              This Usage Data may include information such as your computer's
+              Internet Protocol address (e.g. IP address), browser type, browser
+              version, the pages of our Service that you visit, the time and
+              date of your visit, the time spent on those pages, unique device
+              identifiers and other diagnostic data.
+            </p>
+
+            <p className="mt-2">
+              When you access Service with a device, this Usage Data may include
+              information such as the type of device you use, your device unique
+              ID, the IP address of your device, your device operating system,
+              the type of Internet browser you use, unique device identifiers
+              and other diagnostic data.
+            </p>
+
+            <p className="font-semibold mt-4 mb-2">Location Data</p>
+
+            <p>
+              We may use and store information about your location if you give
+              us permission to do so ("Location Data"). We use this data to
+              provide features of our Service, to improve and customize our
+              Service.
+            </p>
+
+            <p className="mt-2">
+              You can enable or disable location services when you use our
+              Service at any time by way of your device settings.
+            </p>
+
+            <p className="font-semibold mt-4 mb-2">
+              Examples of Cookies we use:
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2">
+              <li>
+                Session Cookies: We use Session Cookies to operate our Service.
+              </li>
+              <li>
+                Preference Cookies: We use Preference Cookies to remember your
+                preferences and various settings.
+              </li>
+              <li>
+                Security Cookies: We use Security Cookies for security purposes.
+              </li>
+              <li>
+                Advertising Cookies: Advertising Cookies are used to serve you
+                with advertisements that may be relevant to you and your
+                interests.
+              </li>
+            </ul>
+
+            <p className="font-semibold mt-4 mb-2">Other Data</p>
+
+            <p>
+              While using our Service, we may also collect the following
+              information: sex, age, date of birth, place of birth, passport
+              details, citizenship, registration at place of residence and
+              actual address, telephone number (work, mobile), details of
+              documents on education, qualification, professional training,
+              employment agreements, NDA agreements, information on bonuses and
+              compensation, information on marital status, family members,
+              social security (or other taxpayer identification) number, office
+              location and other data.
+            </p>
           </Section>
 
-          <Section title="13. Contact Information">
-          <ul className="list-disc ml-6">
-          <li>For queries regarding data, contact <a href="mailto:support@ophcommunity.com" className="text-[#5DC9DE] underline">support@ophcommunity.com</a></li>
+          <Section title="3. How We Use Your Data">
+            <p>We use your personal data to:</p>
 
-              
+            <ul className="list-disc ml-6 space-y-2 mt-2">
+              <li>
+                Create and verify your Artist account and category
+                (Independent/Specialist).
+              </li>
+              <li>
+                Process Membership and Song Registration fee payments, and
+                process income withdrawals to your bank/UPI account.
+              </li>
+              <li>
+                Deliver Platform services you've opted into — including song
+                distribution, marketing and promotional support, poster/graphic
+                and short-video creation, and facilitating TV release
+                submissions.
+              </li>
+              <li>
+                Display your EPK profile, and where applicable, your ranking on
+                the Leaderboard and Spotlight.
+              </li>
+              <li>
+                Send you service-related communications (e.g., analytics
+                updates, release confirmations, support responses).
+              </li>
+              <li>
+                Analyse and improve the Platform's performance and user
+                experience.
+              </li>
+              <li>
+                Run and measure our own advertising and marketing campaigns (via
+                the tools listed in Section 5).
+              </li>
+              <li>
+                Comply with applicable legal, tax, and regulatory obligations.
+              </li>
+              <li>Provide and maintain our Service.</li>
+              <li>Notify you about changes to our Service.</li>
+              <li>
+                Allow you to participate in interactive features of our Service
+                when you choose to do so.
+              </li>
+              <li>Provide customer support.</li>
+              <li>
+                Gather analysis or valuable information so that we can improve
+                our Service.
+              </li>
+              <li>Monitor the usage of our Service.</li>
+              <li>Detect, prevent and address technical issues.</li>
+              <li>Fulfil any other purpose for which you provide it.</li>
+              <li>
+                Carry out our obligations and enforce our rights arising from
+                any contracts entered into between you and us, including for
+                billing and collection.
+              </li>
+              <li>
+                Provide you with notices about your account and/or subscription,
+                including expiration and renewal notices, email-instructions,
+                etc.
+              </li>
+              <li>
+                Provide you with news, special offers and general information
+                about other goods, services and events which we offer that are
+                similar to those that you have already purchased or enquired
+                about unless you have opted not to receive such information.
+              </li>
+              <li>For any other purpose with your consent.</li>
             </ul>
+
+            <p className="mt-4">
+              We do not use or sell your personal data for any purpose beyond
+              what is described in this Policy.
+            </p>
           </Section>
 
-          <Section title="OPH-Specific Considerations">
-            <ul className="list-disc ml-6">
-              <li>Aadhar Compliance: Adherence to India’s Aadhar Act (e.g., masking numbers, limiting usage to verification). [Refer to: Aadhaar Act, 2016].</li>
-              <li>Public Leaderboards: Performance metrics (reach/engagement) determine rankings; artists cannot opt out.</li>
-              <li>Offline Data: Collection/storage practices for event winner details (e.g., secure physical records).</li>
-              <li>Revenue Transparency: Withdrawal requests trigger 10–15-day processing; financial terms are detailed separately in the Terms of Service. [Refer to: Payment and Settlement Systems Act, 2007].</li>
+          <Section title="4. Sharing & Disclosure of Data">
+            <p>
+              4.1 We may share your Personal Data with third parties only where
+              necessary to provide the Services you have requested, fulfil the
+              purposes described in this Privacy Policy, or support the
+              operation of our Platform. This may include:
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2 mt-3">
+              <li>
+                Distribution partners — to release and distribute your songs
+                across platforms such as YouTube and audio streaming services.
+              </li>
+              <li>
+                Marketing and advertising service providers — to carry out
+                promotional, advertising, or marketing activities for your songs
+                or Services you have opted into.
+              </li>
+              <li>
+                Television channels or their representatives — where you have
+                opted for TV release and your content has been approved for such
+                release.
+              </li>
+              <li>
+                Event and competition organisers — where you register or
+                participate in an event, competition, or similar activity.
+              </li>
+              <li>
+                Service providers and contractors — who assist us with
+                operating, maintaining, securing, or supporting our Platform and
+                Services, subject to appropriate confidentiality and data
+                protection obligations.
+              </li>
+              <li>
+                Affiliates or business partners — where reasonably necessary to
+                provide the Services or fulfil the purpose for which you
+                provided the information.
+              </li>
+              <li>
+                Business transactions — if we are involved in a merger,
+                acquisition, restructuring, financing, or sale of all or part of
+                our business or assets, your Personal Data may be transferred as
+                part of that transaction, subject to applicable law.
+              </li>
+              <li>
+                Legal and regulatory authorities — where disclosure is required
+                by applicable law, regulation, court order, or a competent
+                government authority, or where reasonably necessary to protect
+                the rights, property, or safety of the Company, our Users, or
+                others.
+              </li>
             </ul>
+
+            <p className="mt-3">
+              4.2 We do not share your Personal Data with third parties for
+              unrelated notification, marketing, or SMS/email broadcasting
+              services operated by outside parties.
+            </p>
+
+            <p className="mt-2">
+              4.3 Where we share your Personal Data with service providers or
+              other third parties, we will take reasonable steps to ensure that
+              such parties use the information only for the relevant purpose and
+              handle it in accordance with applicable legal and contractual
+              requirements.
+            </p>
+
+            <p className="mt-2">
+              4.4 We do not sell your Personal Data to any third party for their
+              own independent commercial use.
+            </p>
+
+            <p className="mt-2">
+              4.5 We may also disclose your Personal Data where you have
+              provided your consent or where the disclosure is otherwise
+              permitted or required under applicable law.
+            </p>
+          </Section>
+
+          <Section title="5. Cookies & Tracking Technologies">
+            <p>
+              We use the following tools to understand Platform usage and run
+              advertising campaigns: Meta (Facebook) Pixel, Google Analytics,
+              Google Tag Manager, Microsoft Clarity, and Google Ads. These tools
+              may collect data such as your IP address, device information, and
+              on-site behaviour, and may set cookies on your browser. Full
+              details, including how to manage or opt out of these, are
+              available in our separate Cookie Policy.
+            </p>
+
+            <p className="mt-3">
+              [Assumption — please confirm]: Where an account is registered by
+              or on behalf of a minor under Section 2.2 of our Terms, we do not
+              knowingly direct behavioural tracking or targeted advertising at
+              that minor's activity, in line with Section 9 of the DPDP Act.
+              This typically requires excluding verified minor accounts from
+              ad-pixel tracking at a technical level.
+            </p>
+
+            <p className="mt-3">
+              We use cookies and similar tracking technologies to track the
+              activity on our Service and we hold certain information.
+            </p>
+
+            <p className="mt-2">
+              Cookies are files with a small amount of data which may include an
+              anonymous unique identifier. Cookies are sent to your browser from
+              a website and stored on your device. Other tracking technologies
+              are also used such as beacons, tags and scripts to collect and
+              track information and to improve and analyse our Service.
+            </p>
+
+            <p className="mt-2">
+              You can instruct your browser to refuse all cookies or to indicate
+              when a cookie is being sent. However, if you do not accept
+              cookies, you may not be able to use some portions of our Service.
+            </p>
+          </Section>
+
+          <Section title="6. Storage & Cross-Border Data Transfer">
+            <p>
+              Our Platform may be hosted on international cloud infrastructure.
+              Accordingly, your Personal Data may be stored, processed, or
+              accessed outside India, including in jurisdictions where data
+              protection laws may differ from those applicable in India.
+            </p>
+
+            <p className="mt-2">
+              We may transfer Personal Data across borders in accordance with
+              applicable laws, including the Digital Personal Data Protection
+              Act, 2023. Where applicable, we will comply with any restrictions,
+              conditions, or requirements imposed by the Central Government of
+              India concerning the transfer of Personal Data to or from specific
+              jurisdictions.
+            </p>
+
+            <p className="mt-2">
+              Where Personal Data is transferred to, stored in, or processed in
+              another country, we will take reasonable steps to ensure that
+              appropriate technical, organisational, and contractual safeguards
+              are in place to protect your Personal Data and that it continues
+              to be handled in accordance with this Privacy Policy and
+              applicable law.
+            </p>
+
+            <p className="mt-2">
+              If you are located outside India and provide Personal Data to us,
+              you acknowledge that your Personal Data may be transferred to,
+              stored, and processed in India and in other jurisdictions where
+              our cloud infrastructure, service providers, payment partners, or
+              other authorised processors operate.
+            </p>
+
+            <p className="font-semibold mt-4">
+              Payment and Withdrawal Information
+            </p>
+
+            <p className="mt-2">
+              To provide artist payment, income, and withdrawal services, we may
+              collect and process information such as bank account details, UPI
+              details, payment transaction information, and other information
+              necessary to process payments or withdrawals. Such information may
+              be processed or stored by us or by authorised payment service
+              providers, banking partners, or other service providers engaged
+              for these purposes.
+            </p>
+
+            <p className="mt-2">
+              We will take reasonable steps to ensure that payment and
+              withdrawal-related information is handled securely and in
+              accordance with applicable data protection, financial, payment,
+              banking, and data-localisation requirements. Where any specific
+              Indian law, regulation, or regulatory requirement requires certain
+              payment-related information to be stored or processed within India
+              or imposes restrictions on its transfer outside India, we will
+              comply with those requirements.
+            </p>
+
+            <p className="mt-2">
+              We will not knowingly transfer your Personal Data to an
+              organisation or jurisdiction without appropriate safeguards where
+              such safeguards are required under applicable law.
+            </p>
+          </Section>
+
+          <Section title="7. Data Retention">
+            <p>
+              We will retain your Personal Data only for as long as is necessary
+              to fulfil the purposes set out in this Privacy Policy, including
+              maintaining your account and providing our Services. We may retain
+              and use your Personal Data for a reasonable period after your
+              account is closed where necessary to comply with our legal,
+              accounting, tax, or regulatory obligations, resolve disputes,
+              enforce our legal agreements and policies, or otherwise fulfil
+              legitimate business purposes. Once the applicable retention period
+              has expired and the data is no longer required, we will securely
+              delete or anonymise it, subject to applicable law.
+            </p>
+
+            <p className="mt-2">
+              We may also retain Usage Data for internal analysis and service
+              improvement. Usage Data is generally retained for a shorter
+              period, except where it is necessary to strengthen the security,
+              improve the functionality of our Services, or comply with legal
+              obligations requiring longer retention.
+            </p>
+          </Section>
+
+          <Section title="8. Data Security">
+            <p>
+              We implement reasonable security practices and procedures in
+              accordance with applicable laws, including the Information
+              Technology Act, 2000, the IT (Reasonable Security Practices and
+              Sensitive Personal Data or Information) Rules, 2011, and the
+              Digital Personal Data Protection Act, 2023, to protect your
+              Personal Data against unauthorised access, alteration, disclosure,
+              loss, misuse, or destruction. This includes taking appropriate
+              measures to safeguard sensitive information such as government
+              identification details, signatures, and bank or UPI details.
+            </p>
+
+            <p className="mt-2">
+              In the event of a Personal Data breach, we will take appropriate
+              steps to contain, assess, and address the breach and notify the
+              Data Protection Board of India and affected Users, where required
+              under applicable law.
+            </p>
+
+            <p className="mt-2">
+              While we take reasonable and commercially appropriate measures to
+              protect your Personal Data, no method of transmission over the
+              Internet or electronic storage is completely secure. Therefore, we
+              cannot guarantee the absolute security of your Personal Data.
+            </p>
+          </Section>
+
+          <Section title="9. Children's Data">
+            <p>
+              Our Services are not intended for children under the age of 18,
+              except where a minor is permitted to register or use the Platform
+              with verifiable parental or guardian consent in accordance with
+              applicable law and our Terms.
+            </p>
+
+            <p className="mt-2">
+              Where a minor uses the Platform with valid parental or guardian
+              consent, we will process their Personal Data only to the extent
+              necessary to provide the requested Services and in accordance with
+              applicable laws, including Section 9 of the Digital Personal Data
+              Protection Act, 2023. We will not undertake behavioural monitoring
+              or targeted advertising directed at such minors where prohibited
+              by applicable law.
+            </p>
+
+            <p className="mt-2">
+              If we become aware that Personal Data of a child has been
+              collected without the required parental or guardian consent, we
+              will take reasonable steps to verify the situation and, where
+              required, delete or otherwise appropriately handle such data in
+              accordance with applicable law.
+            </p>
+
+            <p className="mt-2">
+              If you believe that a child has provided Personal Data to us
+              without the required parental or guardian consent, please contact
+              us so that we can review and take appropriate action.
+            </p>
+          </Section>
+
+          <Section title="10. Your Rights as a Data Principal">
+            <p>Under the DPDP Act, you have the right to:</p>
+
+            <ul className="list-disc ml-6 space-y-2 mt-2">
+              <li>
+                Access a summary of the personal data we hold about you and how
+                it's being processed.
+              </li>
+              <li>Correct inaccurate or incomplete data.</li>
+              <li>
+                Erase your personal data, subject to our legal/regulatory
+                retention obligations.
+              </li>
+              <li>
+                Withdraw consent at any time (which may limit your ability to
+                use certain Services).
+              </li>
+              <li>
+                Nominate another individual to exercise these rights on your
+                behalf in the event of death or incapacity.
+              </li>
+              <li>
+                Grievance redressal, by contacting our Grievance Officer before
+                approaching the Data Protection Board of India.
+              </li>
+            </ul>
+
+            <p className="mt-3">
+              To exercise any of these rights, write to us at{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+              .
+            </p>
+          </Section>
+
+          <Section title="11. Grievance Officer">
+            <p>
+              <strong>Grievance Officer:</strong> OPH Community
+            </p>
+
+            <p className="mt-2">
+              <strong>Email:</strong>{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+            </p>
+
+            <p className="mt-2">
+              <strong>Address:</strong> Mumbai, Maharashtra, India
+            </p>
+          </Section>
+
+          <Section title="12. Third-Party Links">
+            <p>
+              Our Platform may contain links to third-party websites, platforms,
+              or services, including YouTube, Instagram, audio streaming
+              services, and other external platforms. These links are provided
+              for your convenience and do not mean that we endorse or control
+              those third parties.
+            </p>
+
+            <p className="mt-2">
+              If you click on a third-party link, you will be directed to the
+              third party's website or service. We have no control over and
+              assume no responsibility for the content, privacy policies,
+              security practices, or handling of your Personal Data by such
+              third parties. We strongly encourage you to review the privacy
+              policy and terms of use of every third-party website or service
+              you visit.
+            </p>
+
+            <p className="mt-2">
+              Your use of any third-party website, platform, or service is
+              subject to its own terms and policies, and this Privacy Policy
+              does not apply to such third-party services.
+            </p>
+          </Section>
+
+          <Section title="13. Changes to This Privacy Policy">
+            <p>
+              We may update this Privacy Policy from time to time to reflect
+              changes in our Services, legal or regulatory requirements, or our
+              privacy practices. Any updated version will be posted on this page
+              with the revised Effective Date.
+            </p>
+
+            <p className="mt-2">
+              Where required by applicable law, we will notify you of material
+              changes through the Platform, your registered email address, or
+              other appropriate means. We encourage you to review this Privacy
+              Policy periodically to stay informed about how we handle your
+              Personal Data.
+            </p>
+
+            <p className="mt-2">
+              Your continued use of the Platform after the updated Privacy
+              Policy becomes effective constitutes your acknowledgement of the
+              revised Policy, to the extent permitted by law.
+            </p>
+          </Section>
+
+          <Section title="14. Your Data Protection Rights Under GDPR">
+            <p>
+              If you are a resident of the European Union (EU) and European
+              Economic Area (EEA), you have certain data protection rights,
+              covered by GDPR.
+            </p>
+
+            <p className="mt-2">
+              We aim to take reasonable steps to allow you to correct, amend,
+              delete, or limit the use of your Personal Data.
+            </p>
+
+            <p className="mt-2">
+              If you wish to be informed what Personal Data we hold about you
+              and if you want it to be removed from our systems, please email us
+              at{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+              .
+            </p>
+
+            <p className="mt-3">
+              In certain circumstances, you have the following data protection
+              rights:
+            </p>
+
+            <ul className="list-disc ml-6 space-y-2 mt-2">
+              <li>
+                The right to access, update or to delete the information we have
+                on you.
+              </li>
+              <li>
+                The right of rectification. You have the right to have your
+                Personal Data rectified if that information is inaccurate or
+                incomplete.
+              </li>
+              <li>
+                The right to object. You have the right to object to our
+                processing of your Personal Data.
+              </li>
+              <li>
+                The right of restriction. You have the right to request that we
+                restrict the processing of your personal information.
+              </li>
+              <li>
+                The right to data portability. You have the right to be provided
+                with a copy of your Personal Data in a structured,
+                machine-readable and commonly used format.
+              </li>
+              <li>
+                The right to withdraw consent. You also have the right to
+                withdraw your consent at any time where we rely on your consent
+                to process your personal information.
+              </li>
+            </ul>
+
+            <p className="mt-3">
+              Please note that we may ask you to verify your identity before
+              responding to such requests. We may not be able to provide Service
+              without some necessary data.
+            </p>
+
+            <p className="mt-2">
+              You have the right to complain to a Data Protection Authority
+              about our collection and use of your Personal Data. For more
+              information, please contact your local data protection authority
+              in the European Economic Area (EEA).
+            </p>
+          </Section>
+
+          <Section title="15. Your Data Protection Rights">
+            <p>
+              We respect your rights regarding your Personal Data and provide
+              appropriate mechanisms to help you understand, access, update,
+              correct, or manage the information we hold about you, subject to
+              applicable law.
+            </p>
+
+            <p className="font-semibold mt-4">Access to Your Personal Data</p>
+
+            <p className="mt-2">
+              You may request information about the Personal Data we hold about
+              you, including, where applicable, the categories of personal data
+              processed, the purposes for which it is processed, and the
+              categories of third parties with whom it may be shared.
+            </p>
+
+            <p className="font-semibold mt-4">Correction and Updating</p>
+
+            <p className="mt-2">
+              If any Personal Data we hold about you is inaccurate or
+              incomplete, you may request that it be corrected or updated. You
+              may also be able to update certain information directly through
+              your account or by contacting us.
+            </p>
+
+            <p className="font-semibold mt-4">Deletion of Personal Data</p>
+
+            <p className="mt-2">
+              You may request deletion of your Personal Data where permitted
+              under applicable law. We may retain certain information where
+              necessary to comply with legal, accounting, tax, regulatory,
+              security, dispute-resolution, or other lawful obligations. Where
+              deletion is not possible or is not required, we may retain or
+              anonymise the information as permitted by law.
+            </p>
+
+            <p className="font-semibold mt-4">Withdrawal of Consent</p>
+
+            <p className="mt-2">
+              Where we process your Personal Data based on your consent, you may
+              withdraw that consent, subject to applicable law. Withdrawal of
+              consent may affect our ability to provide certain Services or
+              features that require the relevant Personal Data.
+            </p>
+
+            <p className="font-semibold mt-4">Grievance and Privacy Requests</p>
+
+            <p className="mt-2">
+              You may contact us regarding your Personal Data, privacy concerns,
+              or the exercise of applicable data protection rights at:{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+              .
+            </p>
+
+            <p className="mt-2">
+              We will review and respond to valid requests within the time
+              period prescribed by applicable law.
+            </p>
+
+            <p className="font-semibold mt-4">Verification and Limitations</p>
+
+            <p className="mt-2">
+              To protect your Personal Data, we may need to verify your identity
+              before processing certain requests. Your rights may be subject to
+              applicable legal limitations, including situations where we are
+              required or permitted to retain certain information.
+            </p>
+          </Section>
+
+          <Section title="16. Privacy Policy and Privacy Preferences">
+            <p>
+              You may use our website to browse publicly available information
+              without providing Personal Data, although certain features and
+              Services may require registration or the submission of Personal
+              Data.
+            </p>
+
+            <p className="mt-2">
+              Our Privacy Policy will be made available through a clearly
+              identifiable "Privacy Policy" link on our website or Platform.
+            </p>
+
+            <p className="mt-2">
+              We may update our Privacy Policy from time to time. Details
+              regarding material changes will be provided in accordance with
+              Section 19 of this Privacy Policy.
+            </p>
+
+            <p className="mt-2">
+              Where applicable, you may manage certain account or Personal Data
+              information through your account settings or by contacting us at{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+              .
+            </p>
+
+            <p className="font-semibold mt-4">Do Not Track Signals</p>
+
+            <p className="mt-2">
+              Our Platform may not respond to browser-based "Do Not Track" (DNT)
+              signals unless and to the extent required by applicable law. You
+              may manage certain tracking and privacy preferences through your
+              browser or device settings.
+            </p>
+          </Section>
+
+          <Section title="17. CI/CD Tools">
+            <p>
+              We may use third-party Service Providers to automate the
+              development process of our Service.
+            </p>
+          </Section>
+
+          <Section title="18. Payments">
+            <p>
+              We may provide paid products and/or services within Service. In
+              that case, we use third-party services for payment processing
+              (e.g. payment processors).
+            </p>
+
+            <p className="mt-2">
+              We will not store or collect your payment card details. That
+              information is provided directly to our third-party payment
+              processors whose use of your personal information is governed by
+              their Privacy Policy. These payment processors adhere to the
+              standards set by PCI-DSS as managed by the PCI Security Standards
+              Council, which is a joint effort of brands like Visa, Mastercard,
+              American Express and Discover. PCI-DSS requirements help ensure
+              the secure handling of payment information.
+            </p>
+
+            <p className="mt-2">
+              We will let you know via email and/or a prominent notice on our
+              Service, prior to the change becoming effective and update
+              "effective date" at the top of this Privacy Policy.
+            </p>
+
+            <p className="mt-2">
+              You are advised to review this Privacy Policy periodically for any
+              changes. Changes to this Privacy Policy are effective when they
+              are posted on this page.
+            </p>
+          </Section>
+
+          <Section title="19. Contact Us">
+            <p>
+              <strong>OPH Community</strong>
+            </p>
+
+            <p className="mt-2">Mumbai, Maharashtra, India</p>
+
+            <p className="mt-2">
+              <strong>Email:</strong>{" "}
+              <a
+                href="mailto:connect@ophcommunity.org"
+                className="text-[#5DC9DE] underline"
+              >
+                connect@ophcommunity.org
+              </a>
+            </p>
           </Section>
         </div>
       </div>

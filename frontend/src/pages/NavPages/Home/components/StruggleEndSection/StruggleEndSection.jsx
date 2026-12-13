@@ -58,7 +58,7 @@ const StruggleEndsSection = () => {
             <div className="space-y-4">
               <div className="mb-8">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-2 text-center md:text-left">
-                ABOUT <span className="text-[#5DC9DE]">OPH COMMUNITY </span>
+                ABOUT <span className="lg:text-[#5DC9DE]">OPH COMMUNITY </span>
               </h2>
               </div>
               

@@ -8,6 +8,7 @@ import Elipse from "../../../../../../public/assets/images/elipse2.png";
 import { Shimmer } from "react-shimmer";
 import ArtistProfile from "./ArtistProfile";
 
+
 const DEFAULT_ARTIST_PHOTO = "/assets/images/pfp.png";
 
 function resolveArtistPhoto(photo) {
@@ -18,7 +19,9 @@ function resolveArtistPhoto(photo) {
 /** Keep the <img> mounted so carousel slides actually load (react-shimmer unmounts it). */
 function ArtistSlidePhoto({ src, alt, selected }) {
   const photoSrc = resolveArtistPhoto(src);
-  const [status, setStatus] = useState(photoSrc === DEFAULT_ARTIST_PHOTO ? "ready" : "loading");
+  const [status, setStatus] = useState(
+    photoSrc === DEFAULT_ARTIST_PHOTO ? "ready" : "loading",
+  );
   const [displaySrc, setDisplaySrc] = useState(photoSrc);
 
   useEffect(() => {
@@ -33,7 +36,11 @@ function ArtistSlidePhoto({ src, alt, selected }) {
     <div className="relative w-[120px] sm:w-[150px] lg:w-[180px] aspect-square flex-shrink-0">
       {showShimmer && (
         <div className="absolute inset-0 z-10 overflow-hidden rounded-full">
-          <Shimmer width={180} height={180} className="rounded-full !w-full !h-full" />
+          <Shimmer
+            width={180}
+            height={180}
+            className="rounded-full !w-full !h-full"
+          />
         </div>
       )}
       <img
@@ -64,8 +71,8 @@ function ArtistSlidePhoto({ src, alt, selected }) {
 
 /** Page size for /get-top-artist (max 100 on the API). */
 const TOP_ARTIST_PAGE_SIZE = 36;
-/** Cap slides so home/artists do not download hundreds of S3 photos. */
-const DEFAULT_MAX_ARTISTS = 36;
+/** Prefetch next page when within this many slides of the loaded end. */
+const PREFETCH_THRESHOLD = 6;
 
 /** After exclude filter: KPI-scored artists first, then everyone else (stable tie-breakers). */
 function sortArtistsScoredFirst(list) {
@@ -141,14 +148,24 @@ const ArtistSlider = ({
   rows = 1,
   onListedProfileOpenChange,
   excludeOphIds = [],
-  maxArtists = DEFAULT_MAX_ARTISTS,
+  maxArtists = null,
+  onDataLoaded,
 }) => {
   const sliderRef = useRef(null);
   const artistProfileRef = useRef(null);
   const [selectedArtist, setSelectedArtist] = useState(null);
   const [allArtists, setAllArtists] = useState([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const isFetchingPageRef = useRef(false);
 
   const [currArtist, setCurrentArtist] = useState(null);
+
+  const effectiveCap =
+    maxArtists != null && Number(maxArtists) > 0 ? Number(maxArtists) : null;
+  const hasMore =
+    page < totalPages && (effectiveCap == null || allArtists.length < effectiveCap);
 
   useEffect(() => {
     onListedProfileOpenChange?.(Boolean(selectedArtist));
@@ -156,11 +173,17 @@ const ArtistSlider = ({
 
   useEffect(() => {
     let cancelled = false;
+    isFetchingPageRef.current = false;
+    setPage(1);
+    setTotalPages(1);
+    setIsLoadingMore(false);
 
-    const fetchTopArtists = async () => {
+    const fetchInitialArtists = async () => {
       try {
-        const cap = Math.max(1, Number(maxArtists) || DEFAULT_MAX_ARTISTS);
-        const perPage = Math.min(TOP_ARTIST_PAGE_SIZE, cap);
+        const perPage =
+          effectiveCap != null
+            ? Math.min(TOP_ARTIST_PAGE_SIZE, effectiveCap)
+            : TOP_ARTIST_PAGE_SIZE;
         // Light list: photos + KPI only (songs load on profile click).
         const response = await axiosApi.get(
           `/get-top-artist?page=1&per_page=${perPage}&include_songs=1`,
@@ -170,17 +193,65 @@ const ArtistSlider = ({
         const list = Array.isArray(response.data?.data)
           ? response.data.data
           : [];
-        setAllArtists(list.slice(0, cap));
+        const totalPgs = Math.max(1, Number(response.data?.pagination) || 1);
+        setAllArtists(effectiveCap != null ? list.slice(0, effectiveCap) : list);
+        setPage(1);
+        setTotalPages(totalPgs);
+
+        onDataLoaded?.(list.length > 0);
       } catch (error) {
         console.error("Error fetching artists:", error);
+        onDataLoaded?.(false);
       }
     };
 
-    fetchTopArtists();
+    fetchInitialArtists();
     return () => {
       cancelled = true;
     };
-  }, [maxArtists]);
+  }, [effectiveCap]);
+
+  const fetchNextPage = async () => {
+    if (isFetchingPageRef.current || !hasMore) return;
+    isFetchingPageRef.current = true;
+    setIsLoadingMore(true);
+
+    const nextPage = page + 1;
+    try {
+      const remaining =
+        effectiveCap != null ? Math.max(1, effectiveCap - allArtists.length) : TOP_ARTIST_PAGE_SIZE;
+      const perPage = Math.min(TOP_ARTIST_PAGE_SIZE, remaining);
+      const response = await axiosApi.get(
+        `/get-top-artist?page=${nextPage}&per_page=${perPage}&include_songs=1`,
+      );
+      const nextList = Array.isArray(response.data?.data)
+        ? response.data.data
+        : [];
+      const totalPgs = Math.max(1, Number(response.data?.pagination) || totalPages);
+
+      setAllArtists((prev) => {
+        const seen = new Set(
+          prev.map((a) => String(a.oph_id ?? a.OPH_ID ?? "").trim()).filter(Boolean),
+        );
+        const merged = [...prev];
+        for (const item of nextList) {
+          const oid = String(item.oph_id ?? item.OPH_ID ?? "").trim();
+          if (oid && !seen.has(oid)) {
+            seen.add(oid);
+            merged.push(item);
+          }
+        }
+        return effectiveCap != null ? merged.slice(0, effectiveCap) : merged;
+      });
+      setPage(nextPage);
+      setTotalPages(totalPgs);
+    } catch (error) {
+      console.error("Error fetching more artists:", error);
+    } finally {
+      isFetchingPageRef.current = false;
+      setIsLoadingMore(false);
+    }
+  };
 
   const excludeSet = useMemo(
     () => new Set(excludeOphIds.map((id) => String(id).trim()).filter(Boolean)),
@@ -195,12 +266,24 @@ const ArtistSlider = ({
     return sortArtistsScoredFirst(filtered);
   }, [allArtists, excludeSet]);
 
-  /** Slick infinite mode clones slides; disable when too few unique slides vs slidesToShow (~6). */
-  const useInfiniteCarousel = artists.length >= 12;
+  /** Slick infinite mode clones slides; disable while more pages remain or when too few slides. */
+  const useInfiniteCarousel = !hasMore && artists.length >= 12;
+
+  const maybePrefetchNextPage = (currentIndex) => {
+    if (!hasMore || isFetchingPageRef.current) return;
+    const slidesToShow =
+      Number(sliderRef.current?.innerSlider?.props?.slidesToShow) || 5.6;
+    if (currentIndex + Math.ceil(slidesToShow) >= artists.length - PREFETCH_THRESHOLD) {
+      fetchNextPage();
+    }
+  };
 
   const handleSliderNav = (direction) => {
     if (sliderRef.current) {
       if (direction === "next") {
+        const currentSlide =
+          Number(sliderRef.current?.innerSlider?.state?.currentSlide) || 0;
+        maybePrefetchNextPage(currentSlide + 1);
         sliderRef.current.slickNext();
       } else {
         sliderRef.current.slickPrev();
@@ -242,6 +325,62 @@ const ArtistSlider = ({
     });
   };
 
+  if (allArtists.length === 0) {
+    return (
+      <div className="relative flex min-h-[100vh] items-center justify-center overflow-hidden bg-black px-5 py-16">
+        {/* Background glow */}
+        <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#6F4FA0]/20 blur-[120px]" />
+        <div className="absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-[#5DC9DE]/15 blur-[120px]" />
+
+        {/* Main card */}
+        <div className="relative w-full max-w-3xl text-center  sm:px-12">
+          {/* Decorative circles */}
+          <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full border border-[#5DC9DE]/10" />
+          <div className="absolute -bottom-20 -left-16 h-56 w-56 rounded-full border border-[#6F4FA0]/20" />
+
+          <div className="relative z-10">
+            {/* Trophy */}
+            <div className="mx-auto mb-8 flex h-28 w-28 items-center justify-center rounded-full border border-[#5DC9DE]/30 bg-[#5DC9DE]/10 shadow-[0_0_50px_rgba(93,201,222,0.15)]">
+              <span className="text-6xl">👤</span>
+            </div>
+
+            {/* Badge */}
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#5DC9DE]/30 bg-[#5DC9DE]/10 px-5 py-2">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#5DC9DE]" />
+              <span className="text-xs font-bold uppercase tracking-[3px] text-[#5DC9DE]">
+                Coming Soon
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+              One Profile. Your Complete Music Identity.
+              <span className="mt-2 text-cyan"> </span>
+            </h1>
+
+            {/* Description */}
+            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-gray-400 sm:text-lg">
+              Your work deserves a place where people can find it — and where
+              you can find each other.
+            </p>
+
+            {/* Bottom section */}
+            <div className="mt-10 flex flex-col items-center justify-center gap-3">
+              <div className="flex items-center gap-2 text-sm font-semibold tracking-wider text-gray-300">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#5DC9DE]" />
+                🔍 Search • 👤 Find • 💬 Connect • 🤝 Work
+              </div>
+
+              <div className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-gray-700">
+                <div className="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-[#5DC9DE] to-[#6F4FA0]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-black relative px-[12px] lg:px-16 text-white py-[20px] lg:py-10 w-full">
       <img
@@ -258,7 +397,7 @@ const ArtistSlider = ({
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-8 sm:mb-16">
           <div className="text-left px-3 p-0 lg:max-w-6xl">
-            <h2 className="text-2xl lg:text-5xl font-black mb-3 uppercase tracking-tight text-[#5DC9DE] leading-tight">
+            <h2 className="text-2xl lg:text-5xl font-black mb-3 uppercase tracking-tight lg:text-[#5DC9DE] leading-tight">
               FIND THE RIGHT ARTIST IN SECONDS. ALREADY PART OF THE FAMILY.
               READY TO MEET THEM?
             </h2>
@@ -305,7 +444,6 @@ const ArtistSlider = ({
         <div className="relative">
           {artists.length > 0 && (
             <Slider
-              key={`artists-${artists.length}`}
               ref={sliderRef}
               {...{
                 dots: false,
@@ -320,6 +458,9 @@ const ArtistSlider = ({
                 rows: rows,
                 swipeToSlide: true,
                 touchThreshold: 10,
+                afterChange: (currentIndex) => {
+                  maybePrefetchNextPage(currentIndex);
+                },
                 responsive: [
                   {
                     breakpoint: 1024,
@@ -376,6 +517,13 @@ const ArtistSlider = ({
                         onMouseUp={(e) => {
                           if (e.button === 0) handleArtistClick(id, index);
                         }}
+                        onClick={() =>
+                          window.scrollBy({
+                            top: 50,
+                            left: 0,
+                            behavior: "smooth",
+                          })
+                        }
                       >
                         <a
                           className={`text-base sm:text-lg font-semibold tracking-tight transition-colors duration-300 ${
@@ -401,6 +549,13 @@ const ArtistSlider = ({
                 );
               })}
             </Slider>
+          )}
+          {isLoadingMore && (
+            <div className="mt-2 flex justify-center">
+              <span className="text-xs text-[#5DC9DE] animate-pulse">
+                Loading more artists...
+              </span>
+            </div>
           )}
         </div>
 

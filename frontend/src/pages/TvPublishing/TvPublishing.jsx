@@ -4,7 +4,7 @@ import { uploadVideoViaPresignedPut } from "../../utils/presignedVideoUpload";
 import { useArtist } from "../auth/API/ArtistContext";
 import Loading from "../../components/Loading";
 import toast from "react-hot-toast";
-import { useOutletContext } from "react-router-dom";
+import { useNavigate, useOutletContext } from "react-router-dom";
 import NavbarRight from "../../components/Navbar/NavbarRight";
 import NavbarLeft from "../../components/Navbar/NavbarLeft";
 import FilterSelect from "../../components/FilterSelect/FilterSelect";
@@ -21,6 +21,7 @@ export default function TVPublishing() {
   const videoInputRef = useRef(null);
   const [uploadProgress, setUploadProgress] = useState({ audio: 0, video: 0 });
   const isSubmitted = selectedContent?.status?.toLowerCase() === "submitted";
+  const navigate = useNavigate();
   // const status = {
   //   1: "Pending",
   //   2: "Approved",
@@ -484,7 +485,7 @@ export default function TVPublishing() {
                             checked={agreement}
                             onChange={(e) => setAgreement(e.target.checked)}
                           />
-                          <span>I Have Read and Agree to the Terms & Conditions.</span>
+                          <button onClick={() => navigate("/dashboard/terms-and-conditions") } className="hover:text-primary transition-colors duration-200 underline" >I Have Read and Agree to the Terms & Conditions.</button>
                         </label>
                       </div>
 

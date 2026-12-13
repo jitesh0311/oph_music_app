@@ -138,8 +138,8 @@ const TipsSlider = () => {
 
       <div className="mx-auto">
         <div className="container px-4 lg:px-16 xl:px-16 text-white py-10 w-full">
-          <h2 className="text-3xl lg:text-5xl font-bold mb-2">
-            Real Artists.<span className="text-[#5DC9DE]">Real Stories.</span>
+          <h2 className="text-3xl lg:text-5xl font-bold mb-2 uppercase">
+            Real Artists.<span className="lg:text-[#5DC9DE]"> Real Stories. </span>
             Real Journeys.{" "}
           </h2>
           <p className="text-gray-400 max-w-4xl">

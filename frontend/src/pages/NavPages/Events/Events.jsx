@@ -3,7 +3,49 @@ import HeroSection from "./components/HeroSection/HeroSection";
 import PreviousEventSection from "./components/PreviousEventSection/PreviousEventSection";
 import axiosApi from "../../../conf/axios";
 import { ToastContainer } from "react-toastify";
-import { Helmet } from "react-helmet";
+import SEO from "../../../components/SEO/SEO";
+
+const EVENTS_SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ophcommunity.com/events/online-music-events#webpage",
+      url: "https://ophcommunity.com/events/online-music-events",
+      name: "Online Music Competitions for Artists | OPH Community",
+      description:
+        "Compete from where you are. Join OPH Community's online events and competitions, save on travel, and get 50% off every event as a member.",
+      inLanguage: "en-IN",
+      isPartOf: {
+        "@id": "https://ophcommunity.com/#website",
+      },
+      publisher: {
+        "@id": "https://ophcommunity.com/#organization",
+      },
+      breadcrumb: {
+        "@id": "https://ophcommunity.com/events/online-music-events#breadcrumb",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ophcommunity.com/events/online-music-events#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://ophcommunity.com/home",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Events",
+          item: "https://ophcommunity.com/events/online-music-events",
+        },
+      ],
+    },
+  ],
+};
 
 function Events() {
   console.log("Events component is rendering...");
@@ -43,13 +85,14 @@ function Events() {
   
   return (
     <div className="relative ">
-      <Helmet>
-        <title>Music Events & Artist Competitions - OPH Community</title>
-        <meta
-          name="description"
-          content="Discover virtual events, power music competitions, and growth opportunities. Register now and be part of India’s fastest-growing artist collaboration platform."
-        />
-      </Helmet>
+      <SEO
+        title="Online Music Competitions for Artists | OPH Community"
+        description="Compete from where you are. Join OPH Community's online events and competitions, save on travel, and get 50% off every event as a member."
+        robots="index, follow"
+        canonical="https://ophcommunity.com/events/online-music-events"
+        ogImage="https://ophcommunity.com/og/oph-community-online-music-events-50-percent-off.jpg"
+        jsonLd={EVENTS_SCHEMA}
+      />
       <HeroSection professions={professions} />
       <div className="lg:px-10 px-6 xl:px-16">
         <div className="container w-full  h-[1px] mx-auto bg-gray-400 opacity-30 relative"></div>

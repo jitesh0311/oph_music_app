@@ -10,7 +10,7 @@ import { buildResourcePath } from "../../../../../utils/resourceSlug";
 import toast from "react-hot-toast";
 import PortraitVideoModal from "../PortraitVideoModal";
 
-function SuccessSlider({ searchText, title }) {
+function SuccessSlider({ searchText, title, onDataLoaded }) {
   const [isDragging, setIsDragging] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [playingIndex, setPlayingIndex] = useState(null);
@@ -24,17 +24,22 @@ function SuccessSlider({ searchText, title }) {
     const fetchSuccessStories = async () => {
       try {
         const response = await axiosApi.get("/allStories");
+
         const sortedData = (response.data.data || []).sort(
           (a, b) => b.views - a.views,
         );
+
         setAllSuccess(sortedData);
+        onDataLoaded?.(sortedData.length > 0);
       } catch (err) {
         console.error("Error fetching success stories:", err);
-        toast.error("Failed to load success stories.");
+        // toast.error("Failed to load success stories.");
+        onDataLoaded?.(false);
       } finally {
         setIsLoading(false);
       }
     };
+
     fetchSuccessStories();
   }, []);
 
@@ -46,9 +51,11 @@ function SuccessSlider({ searchText, title }) {
           story.title.toLowerCase().includes(searchLower) ||
           story.artist_name?.toLowerCase().includes(searchLower) ||
           story.credit_name?.toLowerCase().includes(searchLower) ||
-          (story.keywords && story.keywords.toLowerCase().split(',').some(keyword => 
-            keyword.trim().includes(searchLower)
-          ))
+          (story.keywords &&
+            story.keywords
+              .toLowerCase()
+              .split(",")
+              .some((keyword) => keyword.trim().includes(searchLower)))
         );
       });
     }
@@ -164,7 +171,10 @@ function SuccessSlider({ searchText, title }) {
   }
 
   return (
-    <div id="stories-section" className="bg-black text-white py-[16px] lg:py-12">
+    <div
+      id="stories-section"
+      className="bg-black text-white py-[16px] lg:py-12"
+    >
       <div className="container mx-auto mb-[16px] lg:mb-16 px-4 lg:px-16">
         {title ? (
           <h2 className="text-[#5DC9DE] text-3xl md:text-4xl font-bold uppercase drop-shadow-[0_0_20px_white] text-center">
@@ -172,7 +182,7 @@ function SuccessSlider({ searchText, title }) {
           </h2>
         ) : (
           <h1 className="text-2xl md:text-5xl font-bold text-center mb-10 leading-tight uppercase mt-4">
-           Your Music Room
+            Your Music Room
           </h1>
         )}
       </div>

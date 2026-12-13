@@ -1080,7 +1080,9 @@ export default function RegisterSongForm() {
             {projectType !== "new project" && (
               <div className="space-y-2">
                 <span className="text-gray-400">
-                  *Please confirm whether this song is already available on any music platform, or the beats used are Free-for-Profit Beats.{" "}
+                  *Please confirm whether this song is already available on any
+                  music platform, or the beats used are Free-for-Profit
+                  Beats.{" "}
                 </span>
                 <label className="block">
                   Select the Answer that Applies to the Song:
@@ -1250,7 +1252,11 @@ export default function RegisterSongForm() {
                   onChange={agreementHandler}
                   className="text-cyan-400 bg-gray-800 border-gray-700 focus:ring-cyan-400 rounded"
                 />
-                <span>I have Read and Agree to the Terms & Conditions</span>
+                <button
+                  onClick={() => navigate("/dashboard/terms-and-conditions")} className="hover:text-primary transition-colors duration-200 underline"
+                >
+                  I Have Read and Agree to the Terms & Conditions.
+                </button>
               </label>
             </div>
 

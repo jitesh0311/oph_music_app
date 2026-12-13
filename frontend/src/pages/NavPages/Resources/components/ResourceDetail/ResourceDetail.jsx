@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axiosApi from "../../../../../conf/axios";
 import CustomVideoPlayer from "../../../../../components/CustomVideoPlayer/CustomVideoPlayer";
+import SEO from "../../../../../components/SEO/SEO";
 import {
   RESOURCE_TYPES,
   buildResourcePath,
@@ -149,6 +150,74 @@ export default function ResourceDetail() {
     (typeof content.bio === "string" && content.bio.trim()) ||
     content.description;
 
+  const resourceTypeLabel = resourceType || "podcast";
+  const resolvedSlug =
+    slug || (content.title ? slugifyTitle(content.title) : legacyContentId || "");
+  const canonicalUrl = resolvedSlug
+    ? `https://ophcommunity.com/resources/${resourceTypeLabel}/${encodeURIComponent(resolvedSlug)}`
+    : "https://ophcommunity.com/resources/music-learning-education";
+  const authorName =
+    (typeof content.credit_name === "string" && content.credit_name.trim()) ||
+    (typeof content.artist_name === "string" && content.artist_name.trim()) ||
+    "";
+  const publishedDate = content.created_at
+    ? new Date(content.created_at).toISOString().slice(0, 10)
+    : "";
+  const modifiedDate = (content.updated_at || content.created_at)
+    ? new Date(content.updated_at || content.created_at).toISOString().slice(0, 10)
+    : "";
+
+  const articleJsonLd =
+    content.title && authorName && publishedDate
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Article",
+              "@id": `${canonicalUrl}#article`,
+              mainEntityOfPage: canonicalUrl,
+              headline: content.title,
+              description: descriptionText || content.title,
+              ...(content.thumbnail_url ? { image: [content.thumbnail_url] } : {}),
+              author: {
+                "@type": "Person",
+                name: authorName,
+              },
+              datePublished: publishedDate,
+              dateModified: modifiedDate || publishedDate,
+              inLanguage: "en-IN",
+              publisher: {
+                "@id": "https://ophcommunity.com/#organization",
+              },
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${canonicalUrl}#breadcrumb`,
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: "https://ophcommunity.com/home",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Resources",
+                  item: "https://ophcommunity.com/resources/music-learning-education",
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: content.title,
+                  item: canonicalUrl,
+                },
+              ],
+            },
+          ],
+        }
+      : undefined;
+
   if (loading) {
     return (
       <div className="text-white py-40 min-h-screen container mx-auto px-6 text-center">
@@ -167,6 +236,25 @@ export default function ResourceDetail() {
 
   return (
     <div className="text-white py-40 min-h-screen xl:px-16 lg:px-10 px-6 container mx-auto">
+      <SEO
+        title={
+          content.title
+            ? `${content.title} | OPH Community`
+            : "Resources | OPH Community"
+        }
+        description={
+          descriptionText ||
+          "Real artist stories, practical tutorials, and music industry knowledge from OPH Community."
+        }
+        robots="index, follow"
+        canonical={canonicalUrl}
+        ogType="article"
+        ogImage={
+          content.thumbnail_url ||
+          "https://ophcommunity.com/og/resources-tutorials-artist-stories-guides.jpg"
+        }
+        jsonLd={articleJsonLd}
+      />
       <div
         className={`relative w-full mb-8 rounded-xl overflow-hidden mx-auto ${
           resourceType === "story" || resourceType === "reel"

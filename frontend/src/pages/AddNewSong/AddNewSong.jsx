@@ -438,9 +438,12 @@ const AddNewSong = () => {
             onChange={handleChange}
             className="w-[20px] h-[20px]"
           />
-          <p className="ml-[33px] text-[20px] font-semibold text-white">
+          <button
+            onClick={() => navigate("/dashboard/terms-and-conditions")}
+            className="ml-[33px] text-[20px] font-semibold text-white hover:text-primary transition-colors duration-200 underline"
+          >
             Agree to terms and conditions
-          </p>
+          </button>
         </div>
         {errors.terms && <p className="text-red-500 text-sm">{errors.terms}</p>}
 

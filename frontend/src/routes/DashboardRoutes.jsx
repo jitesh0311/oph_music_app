@@ -32,6 +32,7 @@ import PendingScreen from "../pages/PendingScreen/PendingScreen.jsx";
 import MYEPK from "../pages/MYEPK/MYEPK.jsx";
 import EPKManagement from "../pages/EPKManagement/EPKManagement.jsx";
 import AddNewSong from "../pages/AddNewSong/AddNewSong.jsx";
+import TermsAndConditions from "../pages/TermsAndConditions/TermsAndConditions.jsx";
 
 
 const ArtistRoutes = () => {
@@ -49,7 +50,7 @@ const ArtistRoutes = () => {
           <Route path="add-new-song" element={<AddNewSong />}></Route>
           <Route path="block-date" element={<BlockDateForm />}></Route>
           <Route path="date-change" element={<DateChange />} />
-
+          <Route path="terms-and-conditions" element={ <TermsAndConditions/> } />
           <Route path="success" element={<SuccessScreen />} />
           <Route path="error" element={<ErrorScreen />} />
           <Route path="pending" element={<PendingScreen />} />

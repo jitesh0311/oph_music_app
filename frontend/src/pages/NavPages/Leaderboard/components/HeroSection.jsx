@@ -27,7 +27,7 @@ const HeroSection = ({ handleSearch, setArtistExists, artistExists, handleFilter
     <div className="relative sm:min-h-[55vh] w-full flex flex-col items-center justify-center text-white p-8 pt-20 pb-0 md:pt-0">
       {/* Background image */}
       <div
-        className="absolute inset-0 bg-[url('/assets/images/leaderboard.png')] bg-cover bg-center"
+        className="absolute inset-0 bg-[url('/assets/images/leaderboard-independent-artists-ranking.webp')] bg-cover bg-center"
         style={{
           backgroundBlendMode: "overlay",
         }}
@@ -35,7 +35,10 @@ const HeroSection = ({ handleSearch, setArtistExists, artistExists, handleFilter
       />
 
       {/* Content */}
-      <div className="relative z-20 max-w-3xl w-full mt-10 text-center space-y-6">
+      <div className="relative z-20 max-w-3xl w-full pt-[100px] sm:pt-[140px] sm:min-h-[70vh] min-h-[40vh] text-center space-y-6 flex flex-col items-center justify-center">
+
+        {/* relative  w-full max-w-full overflow-x-hidden  text-white  */}
+
         <h1 className="text-3xl lg:text-5xl font-bold uppercase text-cyan-400">
           TOP LEADING ARTISTS OF THE
           <span className="text-white"> COMMUNITY</span>

@@ -100,13 +100,15 @@ const HeroSection = ({ onSearch }) => {
   };
 
   return (
-    <div className="relative min-h-[50vh] lg:min-h-[70vh] w-full flex flex-col items-center justify-center text-white p-8 pt-[60px] lg:pt-32 pb-0 md:pt-0">
+    <div className="relative sm:min-h-[70vh] min-h-[40vh] w-full text-white p-8 pt-[100px] sm:pt-[140px] pb-0 md:pt-0 flex flex-col items-center justify-center">
+
+      {/* relative z-20 max-w-3xl w-full   text-center space-y-6  */}
       {/* Dark overlay with gradient */}
       {/* <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60 z-10" /> */}
 
       {/* Background image */}
       <div
-        className="absolute inset-0 bg-[url('/assets/images/resources/resourcesHeroBg.png')] bg-cover bg-center"
+        className="absolute inset-0 bg-[url('/assets/images/resources-tutorials-artist-stories-guides.webp')] bg-cover bg-center"
         style={{
           backgroundBlendMode: "overlay",
         }}

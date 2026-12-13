@@ -35,7 +35,7 @@ const PaymentScreen = () => {
     paymentRepayAmount,
     backPath,
     returnPath,
-    heading = "Release Date Blocking Fee",
+    heading = "One Time Membership Fee — ",
     lyrical_services = false,
     isFixingRejected = false,
   } = location.state || {};
