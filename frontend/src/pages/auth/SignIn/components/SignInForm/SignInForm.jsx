@@ -195,7 +195,7 @@ const SignInForm = () => {
             } text-gray-900 font-medium rounded-full transition-colors duration-200`}
             disabled={loading}
           >
-            {loading ? "Logging In..." : <span className="font-bold">LOGIN</span>}
+            {loading ? "Logging In..." : <span className="font-extrabold">LOGIN</span>}
           </button>
         </form>
 
@@ -203,7 +203,7 @@ const SignInForm = () => {
           NEW TO FAMILY?{" "}
           <a
             href="#"
-            className="text-cyan-400 hover:text-cyan-300"
+            className="text-cyan-400 hover:text-cyan-300 underline"
             onClick={() => {
               navigate("/auth/signup");
             }}

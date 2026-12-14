@@ -83,7 +83,7 @@ const ForgotPassword = () => {
                 : "bg-cyan-400 hover:bg-cyan-500"
             } text-gray-900 font-medium rounded-full transition-colors duration-200`}
           >
-            {isLoading ? "Sending..."  : <span className="font-bold">SEND RESET LINK</span>}
+            {isLoading ? "Sending..."  : <span className="font-extrabold">SEND RESET LINK</span>}
           </button>
         </form>
 
@@ -91,7 +91,7 @@ const ForgotPassword = () => {
           NEW TO FAMILY?{" "}
           <a
             href="#"
-            className="text-cyan-400 hover:text-cyan-300"
+            className="text-cyan-400 hover:text-cyan-300 underline"
             onClick={() => {
               navigate("/auth/signup");
             }}

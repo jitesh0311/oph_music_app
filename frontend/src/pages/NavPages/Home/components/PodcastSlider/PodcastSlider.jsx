@@ -268,7 +268,7 @@ function PodcastSlider({ searchText, title, onDataLoaded }) {
           </h2>
         ) : (
           <h1 className="text-xl lg:text-4xl font-bold text-center mb-8 leading-tight uppercase mt-2">
-            UNFILTERED MUSIC DISCUSSIONS
+            THE UNFILTERED MUSIC COMMUNITY
             {/* <br />
             <span className="text-[#5DC9DE]">
               Learn. Participate. Grow With Your Music Family.

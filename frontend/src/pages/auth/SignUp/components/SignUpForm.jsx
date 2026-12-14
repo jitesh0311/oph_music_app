@@ -184,10 +184,10 @@ const SignUpForm = () => {
       const confirmPasswordError =
         name === "password"
           ? getFieldError(
-              "confirmPassword",
-              updatedFormData.confirmPassword,
-              updatedFormData,
-            )
+            "confirmPassword",
+            updatedFormData.confirmPassword,
+            updatedFormData,
+          )
           : errors.confirmPassword;
 
       setErrors((prevErrors) => ({
@@ -642,11 +642,10 @@ const SignUpForm = () => {
             <button
               type="button"
               onClick={() => setDisplayArtistType("Independent artist")}
-              className={`flex-1 py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all duration-200 relative ${
-                displayArtistType === "Independent artist"
-                  ? "text-[#5DC9DE]"
-                  : "text-gray-400"
-              }`}
+              className={`flex-1 py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all duration-200 relative ${displayArtistType === "Independent artist"
+                ? "text-[#5DC9DE]"
+                : "text-gray-400"
+                }`}
             >
               Independent Artist
               {displayArtistType === "Independent artist" && (
@@ -656,11 +655,10 @@ const SignUpForm = () => {
             <button
               type="button"
               onClick={() => setDisplayArtistType("Special artist")}
-              className={`flex-1 py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all duration-200 relative ${
-                displayArtistType === "Special artist"
-                  ? "text-[#5DC9DE]"
-                  : "text-gray-400"
-              }`}
+              className={`flex-1 py-2.5 sm:py-3 font-semibold text-sm sm:text-base transition-all duration-200 relative ${displayArtistType === "Special artist"
+                ? "text-[#5DC9DE]"
+                : "text-gray-400"
+                }`}
             >
               Specialist Artist
               {displayArtistType === "Special artist" && (
@@ -1142,7 +1140,7 @@ const SignUpForm = () => {
             {/* Right Column */}
             <div>
               <h2 className="mt-4 sm:mt-8 text-base sm:text-2xl font-semibold">
-               1. ★ Exclusive | Showcase Your Work | First 2 Songs Free.
+                1. ★ Exclusive | Showcase Your Work | First 2 Songs Free.
               </h2>
               <ul className="list-disc px-4 sm:px-5 mt-3 text-gray-400 space-y-2 text-xs sm:text-sm">
                 <li>Your first 2 showcases are completely free.</li>
@@ -1203,7 +1201,7 @@ const SignUpForm = () => {
               <div className="container w-full h-[1px] mx-auto bg-[#666666] my-4 sm:my-5 opacity-30 relative"></div>
 
               <h2 className="mt-4 sm:mt-8 text-base sm:text-2xl font-semibold">
-               4. KPI | See Your Growth. Know Your Progress.
+                4. KPI | See Your Growth. Know Your Progress.
               </h2>
               <ul className="list-disc px-4 sm:px-5 mt-3 text-gray-400 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -1235,7 +1233,7 @@ const SignUpForm = () => {
               <div className="container w-full h-[1px] mx-auto bg-[#666666] my-4 sm:my-5 opacity-30 relative"></div>
 
               <h2 className="mt-4 sm:mt-8 text-base sm:text-2xl font-semibold">
-               6. EPK Artist Profile | Your Whole Identity, All in One Place.
+                6. EPK Artist Profile | Your Whole Identity, All in One Place.
               </h2>
               <ul className="list-disc px-4 sm:px-5 mt-3 text-gray-400 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -1276,7 +1274,7 @@ const SignUpForm = () => {
               <div className="container w-full h-[1px] mx-auto bg-[#666666] my-4 sm:my-5 opacity-30 relative"></div>
 
               <h2 className="mt-4 sm:mt-8 text-base sm:text-2xl font-semibold">
-               8. 0% Commission | What You Earn Is Yours.
+                8. 0% Commission | What You Earn Is Yours.
               </h2>
               <ul className="list-disc px-4 sm:px-5 mt-3 text-gray-400 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -1294,7 +1292,7 @@ const SignUpForm = () => {
               <div className="container w-full h-[1px] mx-auto bg-[#666666] my-4 sm:my-5 opacity-30 relative"></div>
 
               <h2 className="mt-4 sm:mt-8 text-base sm:text-2xl font-semibold">
-              9. Events | Opportunities without Borders.
+                9. Events | Opportunities without Borders.
               </h2>
               <ul className="list-disc px-4 sm:px-5 mt-3 text-gray-400 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -1367,17 +1365,18 @@ const SignUpForm = () => {
           <div className="container w-full h-[1px] mx-auto bg-[#666666] my-5 opacity-30 relative"></div>
 
           <h2 className="text-center mt-8 sm:mt-12 text-xl sm:text-3xl font-bold">
-            The Beginning of this Community. Starting Soon — with Only the First
-            1000 Artists.
+            Limited Founding Offer for Only First 1000 Artists — <span className="text-[#5DC9DE]">40% Discount.</span>
           </h2>
 
           <div className="hidden lg:grid lg:grid-cols-2 gap-12 mt-8">
             {/* Left Column */}
             <div>
               <h3 className="text-lg font-semibold text-white mb-4">
-                One Time Membership Registration –{" "}
+                Independent Artist Membership Registration –{" "}
                 <span className="text-[#5DC9DE]">
-                  ₹2,999 for Lifetime Access.
+                  <span className="line-through decoration-[1.5px]">
+                    ₹5,000
+                  </span> ₹2,999 One Time Fee.
                 </span>
               </h3>
               <h3 className="text-lg font-semibold text-white mb-4">
@@ -1391,9 +1390,11 @@ const SignUpForm = () => {
             {/* Right Column */}
             <div>
               <h3 className="text-lg font-semibold text-white mb-4">
-                One Time Membership Registration –{" "}
+                Specialist Artist Membership Registration –{" "}
                 <span className="text-[#5DC9DE]">
-                  ₹1,499 for Lifetime Access.
+                  <span className="line-through decoration-[1.5px]">
+                    ₹2,500
+                  </span> ₹1,499 One Time Fee.
                 </span>
               </h3>
               <h3 className="text-lg font-semibold text-white mb-4">

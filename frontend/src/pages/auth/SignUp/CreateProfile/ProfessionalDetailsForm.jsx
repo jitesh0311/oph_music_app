@@ -655,7 +655,7 @@ const ProfessionalDetailsForm = () => {
 
             <div className="space-y-2 mt-6">
               <label className="block text-white mb-1 sm:mb-3 text-xs sm:text-base">
-                Experience: <span className="text-red-500">*</span>
+                Work Experience: <span className="text-red-500">*</span>
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-8">
                 <div className="space-y-2">

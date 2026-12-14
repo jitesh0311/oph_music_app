@@ -398,6 +398,16 @@ const ArtistSlider = ({
         <div className="flex flex-col sm:flex-row justify-between items-center sm:items-start mb-8 sm:mb-16">
           <div className="text-left px-3 p-0 lg:max-w-6xl">
             <h2 className="text-2xl lg:text-5xl font-black mb-3 uppercase tracking-tight lg:text-[#5DC9DE] leading-tight">
+              THE REST OF OUR MUSIC FAMILY.
+            </h2>
+            <p className="text-gray-400 text-sm sm:text-base">
+              You don’t have to be #1 to be found. Every artist
+              here has a story, a skill, and a connection waiting
+              to happen. Your next collaboration
+              could be just one message away.
+
+            </p>
+            {/* <h2 className="text-2xl lg:text-5xl font-black mb-3 uppercase tracking-tight lg:text-[#5DC9DE] leading-tight">
               FIND THE RIGHT ARTIST IN SECONDS. ALREADY PART OF THE FAMILY.
               READY TO MEET THEM?
             </h2>
@@ -405,7 +415,7 @@ const ArtistSlider = ({
               No chasing Instagram DMs. No searching for an agent. No one taking
               a cut. Choose a skill, city, or language. Find the right profile,
               see their work, and connect directly.
-            </p>
+            </p> */}
           </div>
           <div className="hidden sm:flex pe-0 py-4 lg:py-0 sm:mt-8 lg:pe-6 xl:pe-16 relative z-50 items-center gap-2">
             {/* Prev Button */}
@@ -526,9 +536,8 @@ const ArtistSlider = ({
                         }
                       >
                         <a
-                          className={`text-base sm:text-lg font-semibold tracking-tight transition-colors duration-300 ${
-                            id === currArtist ? "text-[#5DC9DE]" : "text-white"
-                          }`}
+                          className={`text-base sm:text-lg font-semibold tracking-tight transition-colors duration-300 ${id === currArtist ? "text-[#5DC9DE]" : "text-white"
+                            }`}
                           onClick={(e) => {
                             e.preventDefault();
                             handleArtistClick(id, index);
@@ -537,9 +546,8 @@ const ArtistSlider = ({
                           {artist.stage_name}
                         </a>
                         <p
-                          className={`text-xs sm:text-sm transition-colors duration-300 ${
-                            id === currArtist ? "text-white" : "text-gray-400"
-                          }`}
+                          className={`text-xs sm:text-sm transition-colors duration-300 ${id === currArtist ? "text-white" : "text-gray-400"
+                            }`}
                         >
                           {formatListeners(listenerCount(artist))} Listeners
                         </p>

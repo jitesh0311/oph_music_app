@@ -102,7 +102,7 @@ const ResetPassword = () => {
                 : "bg-cyan-400 hover:bg-cyan-500"
             } text-gray-900 font-medium rounded-full transition-colors duration-200`}
           >
-            {isLoading ? "Resetting..."  : <span className="font-bold">SET NEW PASSWORD</span>}
+            {isLoading ? "Resetting..."  : <span className="font-extrabold">SET NEW PASSWORD</span>}
           </button>
         </form>
       </div>
