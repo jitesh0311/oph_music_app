@@ -176,7 +176,7 @@ const updateStatus = async (req, res) => {
           emailBody = specialArtistSongPaymentApprovedEmail(userName, transactionId, paymentDetails[0]?.amount || null);
         } else if (place === "Registration") {
           emailSubject = "🎉 Welcome to the OPH Community Family!";
-          emailBody = signupPaymentApprovedEmail(userName, transactionId, null);
+          emailBody = signupPaymentApprovedEmail(userName, transactionId, paymentDetails[0]?.amount || null);
         } else {
           emailBody = paymentApprovedEmail(userName, transactionId);
         }
@@ -225,7 +225,7 @@ const updateStatus = async (req, res) => {
           );
         } else if (place === "Registration") {
           rejectionSubject = "Action Needed: Your Membership Payment Needs Attention ⚠️";
-          rejectionBody = signupPaymentRejectedEmail(userName, transactionId, reject_reason, null);
+          rejectionBody = signupPaymentRejectedEmail(userName, transactionId, reject_reason, paymentDetails[0]?.amount || null);
         } else {
           rejectionBody = paymentRejectedEmail(userName, transactionId, reject_reason);
         }

@@ -41,10 +41,13 @@ const forgotPassword = async (req, res) => {
 
     // Send email using Resend
     const emailResult = await resend.emails.send({
-      from: 'OPH Community <creators@ophcommunity.org>',
+      from: "OPH Community <creators@ophcommunity.org>",
       to: artistData.email,
-      subject: '🖐️ Reset Your OPH Community Password',
-      html: forgotPasswordEmail(artistData.name || artistData.full_name || "Artist", resetLink),
+      subject: "🔐 Reset Your OPH Community Password",
+      html: forgotPasswordEmail(
+        artistData.name || artistData.full_name || "Artist",
+        resetLink,
+      ),
     });
 
     console.log("Email sent successfully:", emailResult);

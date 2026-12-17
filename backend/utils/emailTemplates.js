@@ -6,7 +6,7 @@
 const formatPaymentAmount = (amount) =>
   amount == null || amount === "" ? "N/A" : `₹${amount}`;
 
-const getEmailTemplate = (headerTitle, headerEmoji, content) => {
+const getEmailTemplate = (headerTitle, headerEmoji, content, recipientName) => {
   console.log("📧 EMAIL TEMPLATE GENERATION");
   console.log("Header Title:", headerTitle);
   console.log("Header Emoji:", headerEmoji);
@@ -100,6 +100,28 @@ const getEmailTemplate = (headerTitle, headerEmoji, content) => {
                     <a href="mailto:connect@ophcommunity.org" style="color: #5DC9DE; text-decoration: none;">📧 connect@ophcommunity.org</a> | 
                     <a href="https://ophcommunity.org/contact" style="color: #5DC9DE; text-decoration: none;">🌐 Contact Us</a>
                   </p>
+                  <table cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0 0 0;">
+                    <tr>
+                      <td style="background-color: #25D366; border-radius: 8px; text-align: center;">
+                        <a href="https://wa.me/918433792947?text=${encodeURIComponent(`Hey ${recipientName || "there"}! 🎶 Welcome to OPH Community! 💙
+We're so happy you're here. No formalities, no scripts. Just say hi, and we'll take it from there. 😊
+Not sure what to write? Just reply with the number or copy the line that fits you best 👇
+I'm looking for / I want to know more about...
+1️⃣ Events Participation
+2️⃣ Independent Artist Membership
+3️⃣ Specialist Artist Membership
+4️⃣ Single Services
+5️⃣ Event Partnership
+6️⃣ Educator
+7️⃣ Business Purpose
+💬 You can type in English, Hinglish, or Hindi, whatever feels natural. We're family, not a helpdesk!
+🤔 Still confused? No worries at all!
+Just tell us "Guide Me" and a team member from OPH Community will connect with you shortly. Until then, take a look around our Events and meet our Artists. Someone there might be your next collaborator! 🎤
+https://ophcommunity.com/
+Thank you for messaging us! 🙏`)}" style="display: inline-block; padding: 12px 24px; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600;">💬 Chat with us on WhatsApp</a>
+                      </td>
+                    </tr>
+                  </table>
                 </td>
               </tr>
               
@@ -127,7 +149,9 @@ const contactFormConfirmationEmail = (
   console.log("Instagram:", instagramHandle);
   console.log("Description:", description);
 
-  const instagramUsername = String(instagramHandle ?? "").trim().replace(/^@+/, "");
+  const instagramUsername = String(instagramHandle ?? "")
+    .trim()
+    .replace(/^@+/, "");
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${name || "there"},</p>
     
@@ -220,6 +244,7 @@ const contactFormConfirmationEmail = (
     "Thank you for Reaching out to OPH Community.",
     "🌟",
     content,
+    name,
   );
 };
 
@@ -264,11 +289,7 @@ const eventBookingApprovedEmail = (userName, transactionId, eventName) => {
     </p>
   `;
 
-  return getEmailTemplate(
-    "Event Booked Successfully",
-    "🎉",
-    content,
-  );
+  return getEmailTemplate("Event Booked Successfully", "🎉", content, userName);
 };
 
 // Date Booking Approved Email
@@ -318,11 +339,21 @@ const dateBookingApprovedEmail = (userName, transactionId, releaseDate) => {
     -->
   `;
 
-  return getEmailTemplate("Your Release Date Has Been Approved!", "📌", content);
+  return getEmailTemplate(
+    "Your Release Date Has Been Approved!",
+    "📌",
+    content,
+    userName,
+  );
 };
 
 // Song Registration Rejected Email
-const songRegistrationRejectedEmail = (userName, transactionId, rejectReason, amount) => {
+const songRegistrationRejectedEmail = (
+  userName,
+  transactionId,
+  rejectReason,
+  amount,
+) => {
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
@@ -369,11 +400,21 @@ const songRegistrationRejectedEmail = (userName, transactionId, rejectReason, am
     -->
   `;
 
-  return getEmailTemplate("Song Payment Not Approved", "⛔️", content);
+  return getEmailTemplate(
+    "Song Payment Not Approved",
+    "⛔️",
+    content,
+    userName,
+  );
 };
 
 // Special Artist Song Rejected Email
-const specialArtistSongRejectedEmail = (userName, transactionId, rejectReason, amount) => {
+const specialArtistSongRejectedEmail = (
+  userName,
+  transactionId,
+  rejectReason,
+  amount,
+) => {
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
@@ -415,11 +456,22 @@ const specialArtistSongRejectedEmail = (userName, transactionId, rejectReason, a
     </p>
   `;
 
-  return getEmailTemplate("Song Payment Not Approved", "\u26d4\ufe0f", content);
+  return getEmailTemplate(
+    "Song Payment Not Approved",
+    "\u26d4\ufe0f",
+    content,
+    userName,
+  );
 };
 
 // Date Booking Rejected Email
-const dateBookingRejectedEmail = (userName, transactionId, releaseDate, rejectReason, amount) => {
+const dateBookingRejectedEmail = (
+  userName,
+  transactionId,
+  releaseDate,
+  rejectReason,
+  amount,
+) => {
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
@@ -461,7 +513,12 @@ const dateBookingRejectedEmail = (userName, transactionId, releaseDate, rejectRe
       Keep going. Your journey doesn’t end with one unavailable date. 🎶
     </p>
   `;
-  return getEmailTemplate("Date Payment Not Approved", "⛔️", content);
+  return getEmailTemplate(
+    "Date Payment Not Approved",
+    "⛔️",
+    content,
+    userName,
+  );
 };
 
 // Song Registration Approved Email
@@ -470,7 +527,7 @@ const songRegistrationApprovedEmail = (userName, transactionId) => {
   console.log("User Name:", userName);
   console.log("Transaction ID:", transactionId);
 
- const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       Your song is now officially registered with OPH Community. Thank you for trusting us with your Music.
@@ -507,7 +564,7 @@ const songRegistrationApprovedEmail = (userName, transactionId) => {
     -->
   `;
 
-  return getEmailTemplate("Milestone for your Music!", "❤️", content);
+  return getEmailTemplate("Milestone for your Music!", "❤️", content, userName);
 };
 
 // Special Artist Song Approved Email
@@ -545,11 +602,15 @@ const specialArtistSongApprovedEmail = (userName, transactionId, songName) => {
     </p>
   `;
 
-  return getEmailTemplate("Your EPK Song Approved!", "🌟", content);
+  return getEmailTemplate("Your EPK Song Approved!", "🌟", content, userName);
 };
 
 // Specialist Artist Song Payment Approved Email
-const specialArtistSongPaymentApprovedEmail = (userName, transactionId, amount) => {
+const specialArtistSongPaymentApprovedEmail = (
+  userName,
+  transactionId,
+  amount,
+) => {
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
@@ -587,7 +648,12 @@ const specialArtistSongPaymentApprovedEmail = (userName, transactionId, amount) 
     </p>
   `;
 
-  return getEmailTemplate("Your EPK Payment Approved!", "✅", content);
+  return getEmailTemplate(
+    "Your EPK Payment Approved!",
+    "✅",
+    content,
+    userName,
+  );
 };
 
 // Payment Approved Email
@@ -596,7 +662,7 @@ const paymentApprovedEmail = (userName, transactionId, amount) => {
   console.log("User Name:", userName);
   console.log("Transaction ID:", transactionId);
 
- const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       Good news! Your income withdrawal request has been successfully reviewed and approved. 🕺
@@ -640,7 +706,12 @@ const paymentApprovedEmail = (userName, transactionId, amount) => {
     -->
   `;
 
- return getEmailTemplate("Your Income Request Is Approved!", "✅", content);
+  return getEmailTemplate(
+    "Your Income Request Is Approved!",
+    "✅",
+    content,
+    userName,
+  );
 };
 
 // Payment Rejected Email
@@ -655,7 +726,7 @@ const paymentRejectedEmail = (
   console.log("Transaction ID:", transactionId);
   console.log("Reject Reason:", rejectReason);
 
- const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       We’ve completed the review of your income withdrawal request. At this time, we’re unable to approve it.
@@ -703,7 +774,12 @@ const paymentRejectedEmail = (
     -->
   `;
 
- return getEmailTemplate("Your Withdrawal Needs a Quick Check", "⚠️", content);
+  return getEmailTemplate(
+    "Your Withdrawal Needs a Quick Check",
+    "⚠️",
+    content,
+    userName,
+  );
 };
 
 // Personal Details Approved Email
@@ -747,8 +823,12 @@ const personalDetailsApprovedEmail = (userName) => {
     -->
   `;
 
-  return getEmailTemplate("Your Personal Details Are All Set!", "✅", content);
-
+  return getEmailTemplate(
+    "Your Personal Details Are All Set!",
+    "✅",
+    content,
+    userName,
+  );
 };
 
 // Personal Details Rejected Email
@@ -757,7 +837,7 @@ const personalDetailsRejectedEmail = (userName, rejectReason) => {
   console.log("User Name:", userName);
   console.log("Reject Reason:", rejectReason);
 
- const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       We’ve reviewed the personal details submitted to your OPH Community. So, the information could not be approved. Make the necessary changes, resubmit your details, and keep moving forward.
@@ -795,7 +875,12 @@ const personalDetailsRejectedEmail = (userName, rejectReason) => {
     -->
   `;
 
-  return getEmailTemplate("Personal Details Required", "👤 ", content);
+  return getEmailTemplate(
+    "Personal Details Required",
+    "👤 ",
+    content,
+    userName,
+  );
 };
 
 // Professional Details Approved Email
@@ -803,7 +888,7 @@ const professionalDetailsApprovedEmail = (userName) => {
   console.log("\n✅ PROFESSIONAL DETAILS APPROVED EMAIL");
   console.log("User Name:", userName);
 
- const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       Your professional details have been successfully reviewed and approved by OPH Community. One more important part of your artist profile is now complete. You’re now one step closer to being complete.
@@ -840,11 +925,12 @@ const professionalDetailsApprovedEmail = (userName) => {
     -->
   `;
 
- return getEmailTemplate(
-   "Your Professional Details Are All Set!",
-   "✅",
-   content,
- );
+  return getEmailTemplate(
+    "Your Professional Details Are All Set!",
+    "✅",
+    content,
+    userName,
+  );
 };
 
 // Professional Details Rejected Email
@@ -894,7 +980,12 @@ const professionalDetailsRejectedEmail = (userName, rejectReason) => {
     -->
   `;
 
-  return getEmailTemplate("Professional Details Required", "💼", content);
+  return getEmailTemplate(
+    "Professional Details Required",
+    "💼",
+    content,
+    userName,
+  );
 };
 
 // Documentation Details Approved Email
@@ -943,6 +1034,7 @@ const documentationDetailsApprovedEmail = (userName) => {
     "Your Documentation Details Are All Set!",
     "✅",
     content,
+    userName,
   );
 };
 
@@ -993,7 +1085,12 @@ const documentationDetailsRejectedEmail = (userName, rejectReason) => {
     -->
   `;
 
-  return getEmailTemplate("Documentation Details Required", "🪪", content);
+  return getEmailTemplate(
+    "Documentation Details Required",
+    "",
+    content,
+    userName,
+  );
 };
 // All Documents Verified Email
 const allDocumentsVerifiedEmail = (userName) => {
@@ -1082,13 +1179,14 @@ const allDocumentsVerifiedEmail = (userName) => {
     "Your Documents are Officially Registered",
     "✅",
     content,
+    userName,
   );
 };
 
 // Forgot Password Email Template
 function forgotPasswordEmail(userName, resetLink) {
   console.log("📧 Generating forgot password email template");
-const content = `
+  const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hi ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
       Looks like you requested to reset your Portal Password. No worries—it happens to the best of us! 😊
@@ -1118,7 +1216,12 @@ const content = `
     -->
   `;
 
-return getEmailTemplate("Let’s Get Back Into Your Account", "🤗", content);
+  return getEmailTemplate(
+    "Let’s Get Back Into Your Account",
+    "🤗",
+    content,
+    userName,
+  );
 }
 
 // Password Reset Success Email Template
@@ -1161,7 +1264,12 @@ function passwordResetSuccessEmail(userName) {
     -->
   `;
 
-  return getEmailTemplate("Password Successfully Updated", "😊", content);
+  return getEmailTemplate(
+    "Password Successfully Updated",
+    "😊",
+    content,
+    userName,
+  );
 }
 
 // Event Booking Rejected Email
@@ -1216,7 +1324,12 @@ const eventBookingRejectedEmail = (
     -->
   `;
 
-  return getEmailTemplate("Event Payment Not Approved", "⛔️", content);
+  return getEmailTemplate(
+    "Event Payment Not Approved",
+    "⛔️",
+    content,
+    userName,
+  );
 };
 
 // Signup Payment Approved Email
@@ -1275,6 +1388,7 @@ const signupPaymentApprovedEmail = (userName, transactionId, amount) => {
     "Your Membership Payment Has Been Approved!",
     "❤️",
     content,
+    userName,
   );
 };
 
@@ -1312,7 +1426,7 @@ const signupPaymentRejectedEmail = (
             </tr>
             <tr>
               <td style="font-weight: 600; color: #333333; font-size: 14px; width: 140px;">Amount:</td>
-              <td style="color: #555555; font-size: 14px;">₹${amount}</td>
+              <td style="color: #555555; font-size: 14px;">${formatPaymentAmount(amount)}</td>
             </tr>
           </table>
         </td>
@@ -1333,7 +1447,12 @@ const signupPaymentRejectedEmail = (
     -->
   `;
 
-  return getEmailTemplate("Membership Payment Needs Attention", "", content);
+  return getEmailTemplate(
+    "Membership Payment Needs Attention",
+    "",
+    content,
+    userName,
+  );
 };
 
 module.exports = {
