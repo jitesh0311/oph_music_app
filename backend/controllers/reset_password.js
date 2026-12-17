@@ -4,7 +4,7 @@ const user_details = require("../model/reset_password");
 const { Resend } = require('resend');
 const { passwordResetSuccessEmail } = require('../utils/emailTemplates');
 
-const resend = new Resend('re_XMPVxrwG_5piBuXZ9ti12ovEuQC7RVuV5');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 
 const resetPassword = async (req, res) => {
@@ -54,7 +54,7 @@ const resetPassword = async (req, res) => {
       from: 'OPH Community <creators@ophcommunity.org>',
       to: decoded.email,
       subject: '🗝️ Your Password Has Been Successfully Reset',
-      html: passwordResetSuccessEmail('Artist'),
+      html: passwordResetSuccessEmail(decoded.name || 'Artist'),
     });
 
     res.json({

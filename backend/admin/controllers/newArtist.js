@@ -251,7 +251,7 @@ const updateStatus = async (req, res) => {
       const emailResult = await resend.emails.send({
         from: "OPH Community <creators@ophcommunity.org>",
         to: userEmail,
-        subject: "🪴 Your Documentation Details Have Been Approved!",
+        subject: "Your Documentation Details Have Been Approved!",
         html: documentationDetailsApprovedEmail(userName)
       });
       console.log("Documentation approval email sent:", emailResult);

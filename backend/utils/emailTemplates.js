@@ -318,7 +318,7 @@ const dateBookingApprovedEmail = (userName, transactionId, releaseDate) => {
     -->
   `;
 
-  return getEmailTemplate("Your Date Booked Successful!", "📅 ", content);
+  return getEmailTemplate("Your Release Date Has Been Approved!", "📌", content);
 };
 
 // Song Registration Rejected Email
