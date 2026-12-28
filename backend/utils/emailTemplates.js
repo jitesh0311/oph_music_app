@@ -455,7 +455,7 @@ const specialArtistSongRejectedEmail = (
   const content = `
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #333333;">Hey ${userName || "Artist"},</p>
     <p style="margin: 0 0 20px 0; font-size: 15px; color: #555555; line-height: 1.6;">
-      We’ve reviewed the payment submitted for your Specialist Artist song. Unfortunately, we couldn’t approve the payment at this time.
+      We’ve completed the review of your song submitted. Unfortunately, the submission could not be approved at this time. 
     </p>
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8f9fa; border-radius: 8px; margin: 25px 0;">
       <tr>

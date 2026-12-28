@@ -174,7 +174,7 @@ const updateStatus = async (req, res) => {
             releaseDate,
           );
         } else if (place === "Special Artist Song Registration") {
-          emailSubject = "🎶 Your Song Is Officially Registered with OPH Community!";
+          emailSubject = "🎶 Your Specialist Song Payment Has Been Approved!";
           emailBody = specialArtistSongPaymentApprovedEmail(userName, transactionId, paymentDetails[0]?.amount || null);
         } else if (place === "Registration") {
           emailSubject = "🎉 Welcome to the OPH Community Family!";
